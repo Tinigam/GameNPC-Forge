@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """
-模块 4：手写 SFT 训练循环（不使用 HF Trainer / peft）
+模块 4：SFT 训练循环（不使用 HF Trainer / peft）
 
 流程：
     1. 读 configs/sft.yaml；
     2. 加载一次基座模型 + tokenizer，apply_lora 一次；
     3. 依次对每个干员：reset_lora_parameters() 重置 A/B ->
        AdamW（只优化 lora 参数）+ warmup/cosine 学习率 ->
-       手写循环 forward -> CE loss -> backward -> 梯度裁剪 -> step ->
+       训练循环 forward -> CE loss -> backward -> 梯度裁剪 -> step ->
        每个 epoch 计算 val loss -> 保存 adapter 到 checkpoints/lora/{key}/。
 
 多干员共用一份基座的取舍说明：
@@ -87,7 +87,7 @@ def load_config(config_path) -> dict:
 
 
 def build_scheduler(optimizer, total_steps: int, warmup_ratio: float):
-    """线性 warmup + 余弦衰减的学习率调度（手写 lambda，不依赖外部调度器）。
+    """线性 warmup + 余弦衰减的学习率调度（lambda 实现，不依赖外部调度器）。
 
     前 warmup_steps 步：lr 从 0 线性升到设定值；
     之后：按余弦曲线从设定值衰减到接近 0。
@@ -189,7 +189,7 @@ def train_one_operator(model, tokenizer, operator: str, cfg: dict, device: str) 
 
 
 def main():
-    parser = argparse.ArgumentParser(description="GameNPC-Forge SFT 训练（手写 LoRA）")
+    parser = argparse.ArgumentParser(description="GameNPC-Forge SFT 训练（LoRA 微调）")
     parser.add_argument("--config", default="configs/sft.yaml", help="配置文件路径")
     parser.add_argument("--operator", default=None,
                         help="只训练某一个干员（如 amiya）；不指定则训练配置里的全部干员")

@@ -3,7 +3,7 @@
 模块：自动评测（run_eval）
 
 用途：
-    用 data/eval/eval_questions.json 的手写题库（每干员 20 题 =
+    用 data/eval/eval_questions.json 的人工编写题库（每干员 20 题 =
     风格 8 + 记忆 6 + 边界 6）对当前 checkpoints 的模型做规则评分，
     产出每干员三类得分率 + 明细 json + 终端表格。
     评分全部基于关键词规则，不依赖 GPU 之外的任何服务。

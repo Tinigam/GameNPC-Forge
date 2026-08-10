@@ -12,7 +12,7 @@
 import torch
 
 # transformers 仅用于 AutoModelForCausalLM / AutoTokenizer，
-# 训练循环、LoRA、DPO 全部手写（项目硬性要求，不用 Trainer / TRL / peft）。
+# 训练循环、LoRA、DPO 全部自行实现（不用 Trainer / TRL / peft）。
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 

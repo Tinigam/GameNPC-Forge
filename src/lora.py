@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-模块 1：手写 LoRA（Low-Rank Adaptation）
+模块 1：LoRA（Low-Rank Adaptation）实现
 
 LoRA 的核心思想：
     预训练模型的权重矩阵 W 已经非常庞大，全量微调代价高昂。

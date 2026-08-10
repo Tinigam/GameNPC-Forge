@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-模块 5：手写 DPO 训练循环（不使用 TRL）
+模块 5：DPO 训练循环（不使用 TRL）
 
 DPO（Direct Preference Optimization）直觉：
     对同一个 prompt，我们有一对回答：chosen（好）和 rejected（差）。
@@ -202,7 +202,7 @@ def train_one_operator(model, tokenizer, operator: str, cfg: dict, device: str) 
 
 
 def main():
-    parser = argparse.ArgumentParser(description="GameNPC-Forge DPO 训练（手写 DPO loss）")
+    parser = argparse.ArgumentParser(description="GameNPC-Forge DPO 训练")
     parser.add_argument("--config", default="configs/dpo.yaml", help="配置文件路径")
     parser.add_argument("--operator", default=None,
                         help="只训练某一个干员（如 amiya）；不指定则训练配置里的全部干员")

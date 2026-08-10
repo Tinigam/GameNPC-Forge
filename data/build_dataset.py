@@ -35,7 +35,7 @@
     9.2 三项增强（enhanced 模式）：
       ① 通用指令数据混入（每干员 ~25 条 ~15%）：HF streaming 采样
          BelleGroup/train_0.5M_CN 500 条落盘 data/general/general_chat.jsonl
-         （不可用则回退内置手写 40 条）；system 用该干员的（角色框架下的通用对话）；
+         （不可用则回退内置 40 条人工问答）；system 用该干员的（角色框架下的通用对话）；
       ② 多轮对话样本（每干员 ~20 条）：剧情连续链"他人->干员->他人->干员"，
          样本带可选 "history" 字段（契约见 _multiturn_samples 上方注释，
          无 history 的样本格式与之前完全一致，零回归）；
@@ -474,7 +474,7 @@ def _enhanced_system(parsed: dict, key: str) -> str:
 #      单轮、无 input、response <200 字的问答式条目，取前 500 条，
 #      streaming 顺序固定故结果可复现）——采样脚本在 .venv 中执行
 #      （系统 python 无 datasets 包），结果落盘 data/general/general_chat.jsonl；
-#   b) 网络/数据集不可用：内置 40 条手写通用问答（本文件下方 GENERAL_FALLBACK）。
+#   b) 网络/数据集不可用：内置 40 条人工通用问答（本文件下方 GENERAL_FALLBACK）。
 # 已落盘则直接读取，不重复下载。
 
 # HF 采样脚本（.venv python -c 执行；与首次落盘 data/general/general_chat.jsonl
@@ -503,7 +503,7 @@ with open('data/general/general_chat.jsonl', 'w', encoding='utf-8') as f:
 print('fetched', len(out))
 """
 
-# 回退方案 b：40 条手写通用问答（天气/心情/日常建议/简单常识，通用助理口吻）
+# 回退方案 b：40 条人工通用问答（天气/心情/日常建议/简单常识，通用助理口吻）
 GENERAL_FALLBACK = [
     ("今天天气怎么样？", "我没办法查看实时天气，不过你可以看看窗外，或者查一下天气预报。出门前带件外套总没错。"),
     ("心情不好的时候该怎么办？", "可以试着深呼吸几次，或者出门走一走。把烦心事写下来、找信任的人聊一聊，也都会有帮助。"),
@@ -551,7 +551,7 @@ def _ensure_general_chat() -> tuple[list[dict], str]:
     """加载通用指令对，返回 (样本列表, 来源标记 'hf'/'fallback')。
 
     优先读已落盘的 data/general/general_chat.jsonl；缺失则尝试用 .venv 的
-    python 执行 HF streaming 采样脚本；再失败用内置 40 条手写兜底。
+    python 执行 HF streaming 采样脚本；再失败用内置 40 条人工兜底。
     """
     if GENERAL_CHAT_FILE.exists():
         with open(GENERAL_CHAT_FILE, encoding="utf-8") as f:
@@ -574,8 +574,8 @@ def _ensure_general_chat() -> tuple[list[dict], str]:
         except (OSError, subprocess.TimeoutExpired) as exc:
             print(f"  [警告] HF 采样不可用：{exc}")
 
-    # 回退路径 b：内置手写通用问答
-    print("  [信息] 使用内置 40 条手写通用问答作为通用指令数据")
+    # 回退路径 b：内置人工通用问答
+    print("  [信息] 使用内置 40 条人工通用问答作为通用指令数据")
     return [{"prompt": p, "response": r} for p, r in GENERAL_FALLBACK], "fallback"
 
 
@@ -2469,7 +2469,7 @@ if __name__ == "__main__":
                   f"含口头禅样本 {s['catchphrase_samples']} 条）")
     if args.mode == "enhanced" and sft_stats:
         src = next(iter(sft_stats.values()))["general_source"]
-        print(f"  通用数据来源：{'HF streaming（BelleGroup/train_0.5M_CN）' if src == 'hf' else '内置手写 40 条兜底'}")
+        print(f"  通用数据来源：{'HF streaming（BelleGroup/train_0.5M_CN）' if src == 'hf' else '内置 40 条人工兜底'}")
 
     print("\n===== 构造 DPO 数据集 =====")
     dpo_stats = build_dpo_data(all_parsed, mode=args.mode)

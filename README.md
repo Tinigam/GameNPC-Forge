@@ -1,11 +1,11 @@
 # GameNPC-Forge · 明日方舟干员 AI 对话系统
 
-基于 PyTorch 手写 LoRA + DPO 的《明日方舟》干员角色扮演对话系统。
+基于 PyTorch LoRA + DPO 的《明日方舟》干员角色扮演对话系统。
 以 Qwen3-1.7B 为基座，为阿米娅、凯尔希、银灰、W、能天使五位干员
 各训练一个独立的 LoRA adapter，并通过终端 Demo 实现多角色切换对话与干员主动消息。
 
 不依赖 HuggingFace Trainer / TRL / peft，LoRA 注入、SFT 训练循环、
-DPO loss、参考模型零显存技巧全部手写实现，transformers 仅用于
+DPO loss、参考模型零显存技巧全部自行实现，transformers 仅用于
 `AutoModelForCausalLM` / `AutoTokenizer`。
 
 系统按三个通道拆分（小模型容量有限，三个问题分开解）：
@@ -26,11 +26,11 @@ GameNPC-Forge-Arknight/
 │   ├── sft_4b.yaml            # 支线：Qwen3-4B-Instruct-2507 + 4-bit QLoRA
 │   └── dpo_4b.yaml            # 支线：同上，产物输出 checkpoints/lora_4b/
 ├── src/
-│   ├── lora.py                # 手写 LoRA 层、注入、保存/加载、disable 上下文
+│   ├── lora.py                # LoRA 层、注入、保存/加载、disable 上下文
 │   ├── model_utils.py         # 模型/tokenizer 加载（含 4-bit QLoRA 路径）与参数冻结
 │   ├── data.py                # SFT/DPO Dataset 与 collate_fn
-│   ├── sft_trainer.py         # 手写 SFT 训练循环
-│   ├── dpo_trainer.py         # 手写 DPO 训练循环（含 sequence_logprob）
+│   ├── sft_trainer.py         # SFT 训练循环
+│   ├── dpo_trainer.py         # DPO 训练循环（含 sequence_logprob）
 │   ├── inference.py           # NPCManager 多角色推理（adapter/人设/记忆集成）
 │   ├── terminal_chat.py       # 终端交互 Demo
 │   ├── crawler/
@@ -57,7 +57,7 @@ GameNPC-Forge-Arknight/
 │   ├── raw/operators/         # 爬取/解析产物（gitignored，版权不入库）
 │   ├── processed/             # sft/dpo 训练数据（jsonl，可由脚本重新生成，gitignored）
 │   ├── general/               # Belle 通用指令采样（指令遵循兜底）
-│   ├── eval/                  # 手写题库 + 历史得分（入库，纵向对比）
+│   ├── eval/                  # 人工编写题库 + 历史得分（入库，纵向对比）
 │   ├── story_dialogues/       # 剧情台词提取产物（gitignored）
 │   ├── memories/              # 记忆卡片（人工可编辑）
 │   ├── memory_indices/        # 记忆向量索引（gitignored，可重建）
@@ -205,7 +205,7 @@ python -m src.eval.run_eval --operators all --output data/eval/results.json
 ```
 
 - 题库 `data/eval/eval_questions.json`：每干员 20 题 = 风格 8 + 记忆 6 + 边界 6，
-  共 100 题，基于真实记忆卡片与语音台词手写；
+  共 100 题，基于真实记忆卡片与语音台词人工编写；
 - 评分纯规则：风格/记忆题按 expect 关键词召回计分；边界题要求命中否认词表
   且不含编造标志词；
 - 指标局限：关键词召回对短回复、活泼型角色（能天使）系统性低估，
@@ -333,9 +333,9 @@ python tools/blind_test.py generate
   （QLoRA 路径），tokenizer pad 兜底与左 padding，冻结全部参数仅解冻 `lora_*`。
 - data.py：按 chat template 构造序列，labels 中 prompt 段置 -100 只学 response；
   Qwen3 混合思考模型统一传 `enable_thinking=False`（Qwen2.5 模板静默忽略）。
-- sft_trainer.py：手写训练循环（梯度累积、梯度裁剪、warmup+余弦调度、
+- sft_trainer.py：训练循环（梯度累积、梯度裁剪、warmup+余弦调度、
   val loss、OOM 保护）；基座只加载一次，每个干员训练前重置 A/B 复用同一套 LoRA 结构。
-- dpo_trainer.py：手写 DPO loss `-log σ(β·[(pol_c-ref_c)-(pol_r-ref_r)])`，
+- dpo_trainer.py：DPO loss `-log σ(β·[(pol_c-ref_c)-(pol_r-ref_r)])`，
   参考前向用 `with torch.no_grad(), disable_lora(model)` 完成，不驻留第二份模型。
 - inference.py：`NPCManager` 按角色热切换 adapter；system prompt 由 PersonaManager
   组装（三模式，逐干员失败回退）；生成后正则体检（元叙述/AI 腔/英文泄漏），

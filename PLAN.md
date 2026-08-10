@@ -1,6 +1,6 @@
 # GameNPC-Forge 项目规划
 
-基于 PyTorch 手写 LoRA + DPO 的明日方舟干员 AI 对话系统。
+基于 PyTorch LoRA + DPO 的明日方舟干员 AI 对话系统。
 本文档记录架构原则、阶段历史、模块总表、数据策略与训练基线。
 修订：2026-08-09 基础版与两条增量路线（人格分析、记忆系统）完成；
 2026-08-10 基座切换 Qwen3-1.7B，4B QLoRA 支线就绪。
@@ -11,7 +11,7 @@
 
 ### 1.1 目标
 
-- 不依赖 HuggingFace Trainer / TRL / peft，手写 LoRA 与 DPO 训练循环（教学目的）
+- 不依赖 HuggingFace Trainer / TRL / peft，自行实现 LoRA 与 DPO 训练循环（教学目的）
 - 5 个干员（阿米娅、凯尔希、银灰、W、能天使）各有独立 LoRA adapter
 - 终端 Demo：干员可主动发消息，用户 `@干员名` 聊天，多轮上下文
 - 增量目标：回复有深度人格层次（剧情建模），能"回忆"剧情真实经历（记忆检索）
@@ -96,11 +96,11 @@ enhanced 数据：剧情真实配对 + 语音台词 + 通用指令 15% + 多轮�
 
 | # | 文件 | 职责 | 阶段 |
 |---|------|------|------|
-| 1 | `src/lora.py` | 手写 LoRALinear/注入/disable/存取/merge（兼容 4-bit 层） | 0 |
+| 1 | `src/lora.py` | LoRALinear/注入/disable/存取/merge（兼容 4-bit 层） | 0 |
 | 2 | `src/model_utils.py` | 模型/tokenizer 加载（含 4-bit 路径）、冻结 | 0 |
 | 3 | `src/data.py` | SFT/DPO Dataset 与 collator（prompt 段 labels=-100） | 0 |
-| 4 | `src/sft_trainer.py` | 手写 SFT 循环（梯度累积/cosine/OOM 保护） | 0 |
-| 5 | `src/dpo_trainer.py` | 手写 DPO loss + reward_margin（参考模型=disable_lora 同模型前向） | 0 |
+| 4 | `src/sft_trainer.py` | SFT 循环（梯度累积/cosine/OOM 保护） | 0 |
+| 5 | `src/dpo_trainer.py` | DPO loss + reward_margin（参考模型=disable_lora 同模型前向） | 0 |
 | 6 | `src/inference.py` | NPCManager：单基座热切换 adapter、多轮 history、生成体检重试 | 0，Phase 2/3 扩展 |
 | 7 | `src/terminal_chat.py` | 终端 Demo（@路由/random/list/clear/quit） | 0，Phase 2/3 扩展 |
 | 8 | `src/crawler/prts_crawler.py` | PRTS 爬取（API 优先/BS4 降级，1s 节流，3 次重试） | 0 |

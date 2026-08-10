@@ -1,0 +1,117 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[模型] 正在加载基座模型 Qwen/Qwen2.5-1.5B-Instruct（device=cuda, dtype=torch.bfloat16）...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 6503.78it/s]
+[LoRA] 已向 56 个线性层注入 LoRA（target=['q_proj', 'v_proj'], r=8, alpha=16）
+[模型] 参数冻结完成：可训练 1,089,536 / 总 1,544,803,840（0.071%）
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_amiya_train.jsonl：158 条
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_amiya_val.jsonl：40 条
+
+============================================================
+[SFT] 开始训练干员：amiya（train 158 条 / val 40 条，预计 100 个优化步）
+============================================================
+[SFT][amiya] epoch 1 结束，val_loss=3.4932
+[SFT][amiya] epoch 2 step 20/100  loss=0.9091  lr=1.85e-04
+[SFT][amiya] epoch 2 结束，val_loss=3.3033
+[SFT][amiya] epoch 3 结束，val_loss=3.2044
+[SFT][amiya] epoch 4 step 40/100  loss=0.7955  lr=1.36e-04
+[SFT][amiya] epoch 4 结束，val_loss=3.1410
+[SFT][amiya] epoch 5 结束，val_loss=3.1064
+[SFT][amiya] epoch 6 step 60/100  loss=0.7380  lr=7.28e-05
+[SFT][amiya] epoch 6 结束，val_loss=3.0760
+[SFT][amiya] epoch 7 结束，val_loss=3.0657
+[SFT][amiya] epoch 8 step 80/100  loss=0.6970  lr=2.03e-05
+[SFT][amiya] epoch 8 结束，val_loss=3.0625
+[SFT][amiya] epoch 9 结束，val_loss=3.0640
+[SFT][amiya] epoch 10 step 100/100  loss=0.6964  lr=0.00e+00
+[SFT][amiya] epoch 10 结束，val_loss=3.0606
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\amiya（56 层）
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_kaltsit_train.jsonl：162 条
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_kaltsit_val.jsonl：40 条
+
+============================================================
+[SFT] 开始训练干员：kaltsit（train 162 条 / val 40 条，预计 110 个优化步）
+============================================================
+[SFT][kaltsit] epoch 1 结束，val_loss=3.7827
+[SFT][kaltsit] epoch 2 step 20/110  loss=0.9808  lr=1.88e-04
+[SFT][kaltsit] epoch 2 结束，val_loss=3.6347
+[SFT][kaltsit] epoch 3 结束，val_loss=3.5546
+[SFT][kaltsit] epoch 4 step 40/110  loss=0.8820  lr=1.47e-04
+[SFT][kaltsit] epoch 4 结束，val_loss=3.4987
+[SFT][kaltsit] epoch 5 结束，val_loss=3.4602
+[SFT][kaltsit] epoch 6 step 60/110  loss=0.8419  lr=8.97e-05
+[SFT][kaltsit] epoch 6 结束，val_loss=3.4324
+[SFT][kaltsit] epoch 7 结束，val_loss=3.4182
+[SFT][kaltsit] epoch 8 step 80/110  loss=0.8097  lr=3.63e-05
+[SFT][kaltsit] epoch 8 结束，val_loss=3.4120
+[SFT][kaltsit] epoch 9 结束，val_loss=3.4095
+[SFT][kaltsit] epoch 10 step 100/110  loss=0.8195  lr=4.28e-06
+[SFT][kaltsit] epoch 10 结束，val_loss=3.4107
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\kaltsit（56 层）
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_silverash_train.jsonl：168 条
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_silverash_val.jsonl：42 条
+
+============================================================
+[SFT] 开始训练干员：silverash（train 168 条 / val 42 条，预计 110 个优化步）
+============================================================
+[SFT][silverash] epoch 1 结束，val_loss=3.6562
+[SFT][silverash] epoch 2 step 20/110  loss=0.9559  lr=1.88e-04
+[SFT][silverash] epoch 2 结束，val_loss=3.4966
+[SFT][silverash] epoch 3 结束，val_loss=3.3991
+[SFT][silverash] epoch 4 step 40/110  loss=0.8689  lr=1.47e-04
+[SFT][silverash] epoch 4 结束，val_loss=3.3405
+[SFT][silverash] epoch 5 结束，val_loss=3.2985
+[SFT][silverash] epoch 6 step 60/110  loss=0.7931  lr=8.97e-05
+[SFT][silverash] epoch 6 结束，val_loss=3.2836
+[SFT][silverash] epoch 7 结束，val_loss=3.2757
+[SFT][silverash] epoch 8 step 80/110  loss=0.7622  lr=3.63e-05
+[SFT][silverash] epoch 8 结束，val_loss=3.2717
+[SFT][silverash] epoch 9 结束，val_loss=3.2709
+[SFT][silverash] epoch 10 step 100/110  loss=0.7446  lr=4.28e-06
+[SFT][silverash] epoch 10 结束，val_loss=3.2705
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\silverash（56 层）
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_w_train.jsonl：169 条
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_w_val.jsonl：42 条
+
+============================================================
+[SFT] 开始训练干员：w（train 169 条 / val 42 条，预计 110 个优化步）
+============================================================
+[SFT][w] epoch 1 结束，val_loss=3.8400
+[SFT][w] epoch 2 step 20/110  loss=0.9694  lr=1.88e-04
+[SFT][w] epoch 2 结束，val_loss=3.7417
+[SFT][w] epoch 3 结束，val_loss=3.6876
+[SFT][w] epoch 4 step 40/110  loss=0.9158  lr=1.47e-04
+[SFT][w] epoch 4 结束，val_loss=3.6403
+[SFT][w] epoch 5 结束，val_loss=3.6070
+[SFT][w] epoch 6 step 60/110  loss=0.8506  lr=8.97e-05
+[SFT][w] epoch 6 结束，val_loss=3.5814
+[SFT][w] epoch 7 结束，val_loss=3.5644
+[SFT][w] epoch 8 step 80/110  loss=0.8323  lr=3.63e-05
+[SFT][w] epoch 8 结束，val_loss=3.5601
+[SFT][w] epoch 9 结束，val_loss=3.5603
+[SFT][w] epoch 10 step 100/110  loss=0.8141  lr=4.28e-06
+[SFT][w] epoch 10 结束，val_loss=3.5580
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\w（56 层）
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_exusiai_train.jsonl：158 条
+[数据] 已加载 SFT 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\sft_exusiai_val.jsonl：40 条
+
+============================================================
+[SFT] 开始训练干员：exusiai（train 158 条 / val 40 条，预计 100 个优化步）
+============================================================
+[SFT][exusiai] epoch 1 结束，val_loss=3.8409
+[SFT][exusiai] epoch 2 step 20/100  loss=0.9974  lr=1.85e-04
+[SFT][exusiai] epoch 2 结束，val_loss=3.7056
+[SFT][exusiai] epoch 3 结束，val_loss=3.6271
+[SFT][exusiai] epoch 4 step 40/100  loss=0.8823  lr=1.36e-04
+[SFT][exusiai] epoch 4 结束，val_loss=3.5732
+[SFT][exusiai] epoch 5 结束，val_loss=3.5377
+[SFT][exusiai] epoch 6 step 60/100  loss=0.8358  lr=7.28e-05
+[SFT][exusiai] epoch 6 结束，val_loss=3.5173
+[SFT][exusiai] epoch 7 结束，val_loss=3.5022
+[SFT][exusiai] epoch 8 step 80/100  loss=0.8003  lr=2.03e-05
+[SFT][exusiai] epoch 8 结束，val_loss=3.4952
+[SFT][exusiai] epoch 9 结束，val_loss=3.4936
+[SFT][exusiai] epoch 10 step 100/100  loss=0.7849  lr=0.00e+00
+[SFT][exusiai] epoch 10 结束，val_loss=3.4938
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\exusiai（56 层）
+
+[SFT] 全部干员处理完毕。

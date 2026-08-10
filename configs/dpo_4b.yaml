@@ -1,0 +1,27 @@
+# DPO 配置 —— Qwen3-4B-Instruct-2507 + 4-bit QLoRA 支线
+# 用法：python src/dpo_trainer.py --config configs/dpo_4b.yaml [--operator amiya]
+# 须先跑完 configs/sft_4b.yaml。参考模型用 disable_lora 同模型实现，无双份驻留。
+
+model_name: Qwen/Qwen3-4B-Instruct-2507
+load_in_4bit: true   # 须与 sft_4b.yaml 一致
+
+data_dir: data/processed
+operators: [amiya, kaltsit, silverash, w, exusiai]
+
+beta: 0.1
+lr: 5.0e-5
+epochs: 5
+
+# DPO 前向是 chosen+rejected 双份序列：batch 再减半，等效偏好对数仍 16
+batch_size: 1
+grad_accum: 16
+
+max_len: 512
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+
+sft_adapter_dir: checkpoints/lora_4b   # 与 sft_4b.yaml 的 output_dir 对应

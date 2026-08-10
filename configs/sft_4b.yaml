@@ -1,0 +1,27 @@
+# SFT 配置 —— Qwen3-4B-Instruct-2507 + 4-bit QLoRA 支线
+# 用法：python src/sft_trainer.py --config configs/sft_4b.yaml [--operator amiya]
+# 注意：该模型是非思考版（2507），enable_thinking=False 参数会被模板静默忽略，无害。
+
+model_name: Qwen/Qwen3-4B-Instruct-2507
+load_in_4bit: true   # nf4 量化加载：~2.5GB 显存（bf16 需 ~8GB，必 OOM）
+
+data_dir: data/processed
+operators: [amiya, kaltsit, silverash, w, exusiai]
+
+lr: 2.0e-4
+epochs: 10
+
+# 4B 激活更大：batch 减半、累积翻倍，等效 batch 仍为 16
+batch_size: 2
+grad_accum: 8
+
+max_len: 512
+warmup_ratio: 0.03
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+
+output_dir: checkpoints/lora_4b   # 与 1.7B 产物分目录，互不覆盖

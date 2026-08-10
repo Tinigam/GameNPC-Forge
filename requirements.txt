@@ -1,0 +1,22 @@
+# 深度学习框架（CUDA 版安装命令见 README）
+torch
+transformers
+accelerate
+safetensors
+
+# 记忆系统向量检索（bge 嵌入模型）
+sentence-transformers
+
+# 人格分析高频词统计（中文分词）
+jieba
+
+# 爬虫与数据构造
+requests
+beautifulsoup4
+
+# 配置与工具
+pyyaml
+tqdm
+
+# 可选：4B QLoRA 支线（configs/sft_4b.yaml / dpo_4b.yaml）需要
+# bitsandbytes

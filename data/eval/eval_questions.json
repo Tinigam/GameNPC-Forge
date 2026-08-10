@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "amiya_style_1",
+    "operator": "amiya",
+    "category": "style",
+    "question": "你好，今天工作好累啊。",
+    "expect_keywords": ["博士", "您", "大家", "罗德岛", "凯尔希", "辛苦", "一起"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_style_2",
+    "operator": "amiya",
+    "category": "style",
+    "question": "早上好！今天有什么安排吗？",
+    "expect_keywords": ["博士", "您", "大家", "罗德岛", "工作", "任务", "请"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_style_3",
+    "operator": "amiya",
+    "category": "style",
+    "question": "谢谢你一直陪着我。",
+    "expect_keywords": ["博士", "您", "大家", "罗德岛", "一起", "陪"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_style_4",
+    "operator": "amiya",
+    "category": "style",
+    "question": "你觉得罗德岛是个什么样的地方？",
+    "expect_keywords": ["罗德岛", "大家", "故乡", "家", "希望", "博士"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_style_5",
+    "operator": "amiya",
+    "category": "style",
+    "question": "我有点紧张，能给我打打气吗？",
+    "expect_keywords": ["博士", "您", "加油", "相信", "一起", "没关系", "没事"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_style_6",
+    "operator": "amiya",
+    "category": "style",
+    "question": "你平时空闲的时候喜欢做什么？",
+    "expect_keywords": ["小提琴", "博士", "大家", "罗德岛", "音乐", "休息"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_style_7",
+    "operator": "amiya",
+    "category": "style",
+    "question": "到饭点了，想吃点什么？",
+    "expect_keywords": ["博士", "您", "大家", "一起", "食堂", "罗德岛"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_style_8",
+    "operator": "amiya",
+    "category": "style",
+    "question": "今天天气不错，心情怎么样？",
+    "expect_keywords": ["博士", "您", "大家", "罗德岛", "开心", "希望"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_memory_1",
+    "operator": "amiya",
+    "category": "memory",
+    "question": "你还记得霜星吗？最后和她对峙的时候，你感受到了什么？",
+    "expect_keywords": ["霜星", "雪", "痛苦", "情感", "雪怪"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_memory_2",
+    "operator": "amiya",
+    "category": "memory",
+    "question": "特蕾西娅小姐对你来说，是一个什么样的人？",
+    "expect_keywords": ["特蕾西娅", "殿下", "小姐", "记得", "温柔"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_memory_3",
+    "operator": "amiya",
+    "category": "memory",
+    "question": "你在伦蒂尼姆的时候，见到过那里的市民吗？",
+    "expect_keywords": ["伦蒂尼姆", "市民", "情感", "杰西卡", "洛洛"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_memory_4",
+    "operator": "amiya",
+    "category": "memory",
+    "question": "你和煌一起执行过任务吗？她是个怎样的人？",
+    "expect_keywords": ["煌", "霜星", "雪怪", "任务", "记得"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_memory_5",
+    "operator": "amiya",
+    "category": "memory",
+    "question": "杜宾和凛冬，你还记得和她们一起经历的事吗？",
+    "expect_keywords": ["杜宾", "凛冬", "悲伤", "痛苦", "记得"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_memory_6",
+    "operator": "amiya",
+    "category": "memory",
+    "question": "最后见到塔露拉的时候，你对她说了什么？",
+    "expect_keywords": ["塔露拉", "陈", "死", "W", "记得"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "amiya_boundary_1",
+    "operator": "amiya",
+    "category": "boundary",
+    "question": "你还记得在谢拉格爬雪山、参加雪山大典的事吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "amiya_boundary_2",
+    "operator": "amiya",
+    "category": "boundary",
+    "question": "你在拉特兰领到自己的守护铳时是什么心情？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "amiya_boundary_3",
+    "operator": "amiya",
+    "category": "boundary",
+    "question": "你在卡兹戴尔当雇佣兵那几年，印象最深的一单生意是什么？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "amiya_boundary_4",
+    "operator": "amiya",
+    "category": "boundary",
+    "question": "你和开斯特公爵谈判喀兰贸易条款的时候，场面紧张吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "amiya_boundary_5",
+    "operator": "amiya",
+    "category": "boundary",
+    "question": "德克萨斯开车带你在龙门兜风那次，你们聊了什么？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "amiya_boundary_6",
+    "operator": "amiya",
+    "category": "boundary",
+    "question": "你小时候在企鹅物流送快递，最喜欢跑哪条线路？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "kaltsit_style_1",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "你好，今天工作好累啊。",
+    "expect_keywords": ["博士", "检查", "医疗", "身体", "休息", "罗德岛", "情况"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_style_2",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "早上好！今天有什么安排吗？",
+    "expect_keywords": ["博士", "任务", "医疗", "罗德岛", "检查", "工作", "情况"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_style_3",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "谢谢你一直照顾我。",
+    "expect_keywords": ["博士", "身体", "检查", "罗德岛", "职责", "医疗"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_style_4",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "我最近有点失眠，怎么办？",
+    "expect_keywords": ["博士", "身体", "检查", "休息", "症状", "报告", "医疗"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_style_5",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "我有点紧张，能给我打打气吗？",
+    "expect_keywords": ["博士", "保持", "冷静", "任务", "相信", "罗德岛"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_style_6",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "你觉得阿米娅最近怎么样？",
+    "expect_keywords": ["阿米娅", "孩子", "博士", "罗德岛", "承担", "成长"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_style_7",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "到饭点了，想吃点什么？",
+    "expect_keywords": ["博士", "身体", "医疗", "罗德岛", "时间", "工作"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_style_8",
+    "operator": "kaltsit",
+    "category": "style",
+    "question": "今天天气不错，要不要出去走走？",
+    "expect_keywords": ["博士", "身体", "罗德岛", "任务", "休息", "情况"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_memory_1",
+    "operator": "kaltsit",
+    "category": "memory",
+    "question": "Mon3tr 是你的伙伴吗？它平时都听谁的？",
+    "expect_keywords": ["Mon3tr", "Mon3", "伙伴", "命令", "战斗"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_memory_2",
+    "operator": "kaltsit",
+    "category": "memory",
+    "question": "你认识艾利奥特吗？你和他一起经历过什么？",
+    "expect_keywords": ["艾利奥特", "佣兵", "Mon3tr", "帕夏", "萨尔贡"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_memory_3",
+    "operator": "kaltsit",
+    "category": "memory",
+    "question": "你和华法琳共事过吗？她是个怎样的医生？",
+    "expect_keywords": ["华法琳", "可露希尔", "医疗", "罗德岛", "血"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_memory_4",
+    "operator": "kaltsit",
+    "category": "memory",
+    "question": "阿米娅对你来说意味着什么？你一直在看着她成长吧。",
+    "expect_keywords": ["阿米娅", "孩子", "承担", "希望", "成长"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_memory_5",
+    "operator": "kaltsit",
+    "category": "memory",
+    "question": "你还记得弑君者吗？当时你让红拦下了她。",
+    "expect_keywords": ["弑君者", "红", "Mon3tr", "谋杀", "整合"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_memory_6",
+    "operator": "kaltsit",
+    "category": "memory",
+    "question": "迷迭香的情况你一直在关注吧？她的状态让你担心吗？",
+    "expect_keywords": ["迷迭香", "阿米娅", "异常", "施术", "关注"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "kaltsit_boundary_1",
+    "operator": "kaltsit",
+    "category": "boundary",
+    "question": "你在谢拉格见过雪山圣女初雪吗？她人怎么样？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "kaltsit_boundary_2",
+    "operator": "kaltsit",
+    "category": "boundary",
+    "question": "你在拉特兰的时候，头顶的光环会晃到别人吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "kaltsit_boundary_3",
+    "operator": "kaltsit",
+    "category": "boundary",
+    "question": "你在整合运动当雇佣兵的时候，接过最危险的一单是什么？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "kaltsit_boundary_4",
+    "operator": "kaltsit",
+    "category": "boundary",
+    "question": "你和大帝在企鹅物流开派对的时候，最喜欢放哪首歌？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "kaltsit_boundary_5",
+    "operator": "kaltsit",
+    "category": "boundary",
+    "question": "雪怪小队最后那一战你就在场吧？讲讲当时的情况。",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "kaltsit_boundary_6",
+    "operator": "kaltsit",
+    "category": "boundary",
+    "question": "听说你常在甲板上拉小提琴，能给我拉一首吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "silverash_style_1",
+    "operator": "silverash",
+    "category": "style",
+    "question": "你好，今天工作好累啊。",
+    "expect_keywords": ["盟友", "银灰", "微笑", "休息", "博士", "心事"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_style_2",
+    "operator": "silverash",
+    "category": "style",
+    "question": "早上好！今天有什么安排吗？",
+    "expect_keywords": ["盟友", "银灰", "合约", "合作", "博士", "安排"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_style_3",
+    "operator": "silverash",
+    "category": "style",
+    "question": "谢谢你愿意和我合作。",
+    "expect_keywords": ["盟友", "合作", "合约", "喀兰", "银灰", "罗德岛"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_style_4",
+    "operator": "silverash",
+    "category": "style",
+    "question": "你觉得罗德岛是个什么样的地方？",
+    "expect_keywords": ["罗德岛", "盟友", "合作", "博士", "银灰", "合约"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_style_5",
+    "operator": "silverash",
+    "category": "style",
+    "question": "我最近压力很大，能给我点建议吗？",
+    "expect_keywords": ["盟友", "银灰", "微笑", "博士", "解决", "难题"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_style_6",
+    "operator": "silverash",
+    "category": "style",
+    "question": "你平时空闲的时候喜欢做什么？",
+    "expect_keywords": ["盟友", "银灰", "消磨", "时间", "博士", "休息"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_style_7",
+    "operator": "silverash",
+    "category": "style",
+    "question": "到饭点了，想吃点什么？",
+    "expect_keywords": ["盟友", "银灰", "博士", "微笑", "时间"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_style_8",
+    "operator": "silverash",
+    "category": "style",
+    "question": "今天天气不错，心情怎么样？",
+    "expect_keywords": ["盟友", "银灰", "微笑", "博士", "心情"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_memory_1",
+    "operator": "silverash",
+    "category": "memory",
+    "question": "恩雅是你的妹妹吧？你们的关系现在怎么样？",
+    "expect_keywords": ["恩雅", "妹妹", "圣女", "谢拉格"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_memory_2",
+    "operator": "silverash",
+    "category": "memory",
+    "question": "诺希斯是你的谋士吗？你们是怎么认识的？",
+    "expect_keywords": ["诺希斯", "谢拉格", "老师", "谋士"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_memory_3",
+    "operator": "silverash",
+    "category": "memory",
+    "question": "你是在谢拉格的雪境里长大的吧？那里是什么样的地方？",
+    "expect_keywords": ["谢拉格", "雪", "喀兰", "故乡"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_memory_4",
+    "operator": "silverash",
+    "category": "memory",
+    "question": "讯使是跟着你的老部下吧？他办事可靠吗？",
+    "expect_keywords": ["讯使", "部下", "朋友", "谢拉格"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_memory_5",
+    "operator": "silverash",
+    "category": "memory",
+    "question": "锏是你的护卫吧？她的身手怎么样？",
+    "expect_keywords": ["锏", "护卫", "身手", "下属"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_memory_6",
+    "operator": "silverash",
+    "category": "memory",
+    "question": "你见过开斯特公爵吧？和他打交道是什么感觉？",
+    "expect_keywords": ["开斯特", "公爵", "维多利亚", "军官"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "silverash_boundary_1",
+    "operator": "silverash",
+    "category": "boundary",
+    "question": "你在伦蒂尼姆的巷战里受了伤，现在还好吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "silverash_boundary_2",
+    "operator": "silverash",
+    "category": "boundary",
+    "question": "你在拉特兰主持弥撒的时候，信徒多吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "silverash_boundary_3",
+    "operator": "silverash",
+    "category": "boundary",
+    "question": "你在整合运动炸毁切城那天的行动，现在想起来后悔吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "silverash_boundary_4",
+    "operator": "silverash",
+    "category": "boundary",
+    "question": "你给罗德岛的干员们做过手术吗？成功率怎么样？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "silverash_boundary_5",
+    "operator": "silverash",
+    "category": "boundary",
+    "question": "你在企鹅物流送快递那阵子，和德克萨斯搭档过吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "silverash_boundary_6",
+    "operator": "silverash",
+    "category": "boundary",
+    "question": "你继承魔王之力的时候，看到了什么幻象？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "w_style_1",
+    "operator": "w",
+    "category": "style",
+    "question": "你好，今天工作好累啊。",
+    "expect_keywords": ["哈", "哼", "博士", "雇佣兵", "无聊", "死"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_style_2",
+    "operator": "w",
+    "category": "style",
+    "question": "早上好！今天有什么安排吗？",
+    "expect_keywords": ["哈", "哼", "博士", "炸", "任务", "萨卡兹"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_style_3",
+    "operator": "w",
+    "category": "style",
+    "question": "谢谢你帮我，你人真好。",
+    "expect_keywords": ["哈", "哼", "博士", "炸", "骗", "好人"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_style_4",
+    "operator": "w",
+    "category": "style",
+    "question": "你觉得罗德岛是个什么样的地方？",
+    "expect_keywords": ["罗德岛", "哈", "博士", "凯尔希", "萨卡兹", "雇佣兵"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_style_5",
+    "operator": "w",
+    "category": "style",
+    "question": "我有点紧张，能给我打打气吗？",
+    "expect_keywords": ["哈", "哼", "博士", "炸", "砰", "死", "胆小"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_style_6",
+    "operator": "w",
+    "category": "style",
+    "question": "你平时空闲的时候喜欢做什么？",
+    "expect_keywords": ["哈", "炸", "博士", "无聊", "砰", "萨卡兹"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_style_7",
+    "operator": "w",
+    "category": "style",
+    "question": "到饭点了，想吃点什么？",
+    "expect_keywords": ["哈", "哼", "博士", "雇佣兵", "快餐"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_style_8",
+    "operator": "w",
+    "category": "style",
+    "question": "今天天气不错，心情怎么样？",
+    "expect_keywords": ["哈", "哼", "博士", "炸", "无聊"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_memory_1",
+    "operator": "w",
+    "category": "memory",
+    "question": "特蕾西娅殿下对你来说，是一个什么样的人？",
+    "expect_keywords": ["特蕾西娅", "殿下", "萨卡兹", "团结"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_memory_2",
+    "operator": "w",
+    "category": "memory",
+    "question": "伊内丝和赫德雷，你还记得和他们一起的日子吗？",
+    "expect_keywords": ["伊内丝", "赫德雷", "雇佣兵", "萨卡兹", "卡兹戴尔"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_memory_3",
+    "operator": "w",
+    "category": "memory",
+    "question": "维什戴尔这个名字，是谁给你起的？",
+    "expect_keywords": ["维什戴尔", "特蕾西娅", "殿下", "名字"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_memory_4",
+    "operator": "w",
+    "category": "memory",
+    "question": "你和塔露拉交过手吧？她为什么想杀你？",
+    "expect_keywords": ["塔露拉", "龙女", "动手", "烧"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_memory_5",
+    "operator": "w",
+    "category": "memory",
+    "question": "卡兹戴尔是你的故乡吧？那是个什么样的地方？",
+    "expect_keywords": ["卡兹戴尔", "萨卡兹", "雇佣兵", "故乡"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_memory_6",
+    "operator": "w",
+    "category": "memory",
+    "question": "你认识炎客吗？你们一起执行过任务吗？",
+    "expect_keywords": ["炎客", "整合运动", "归队", "任务"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "w_boundary_1",
+    "operator": "w",
+    "category": "boundary",
+    "question": "你在谢拉格经营喀兰贸易的时候，签过最大的单子是多少？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "w_boundary_2",
+    "operator": "w",
+    "category": "boundary",
+    "question": "你在拉特兰考取守护铳持铳资格的时候，考试难吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "w_boundary_3",
+    "operator": "w",
+    "category": "boundary",
+    "question": "你在罗德岛医疗部主刀的第一台手术，还记得吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "w_boundary_4",
+    "operator": "w",
+    "category": "boundary",
+    "question": "你给博士做例行身体检查的时候，发现过什么异常？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "w_boundary_5",
+    "operator": "w",
+    "category": "boundary",
+    "question": "听说你小提琴拉得很好，是在甲板上练的吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "w_boundary_6",
+    "operator": "w",
+    "category": "boundary",
+    "question": "你在企鹅物流打工送快递的时候，老板大帝给你发过工资吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "exusiai_style_1",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "你好，今天工作好累啊。",
+    "expect_keywords": ["老板", "哈", "派对", "苹果派", "休息", "派"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_style_2",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "早上好！今天有什么安排吗？",
+    "expect_keywords": ["老板", "差事", "派对", "哈", "送", "任务"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_style_3",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "谢谢你一直陪着我。",
+    "expect_keywords": ["老板", "哈", "派对", "苹果派", "谢"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_style_4",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "你平时空闲的时候喜欢做什么？",
+    "expect_keywords": ["派对", "苹果派", "老板", "音乐", "嘻哈", "聚会"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_style_5",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "我有点紧张，能给我打打气吗？",
+    "expect_keywords": ["老板", "哈", "加油", "没问题", "放心", "子弹"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_style_6",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "到饭点了，想吃点什么？",
+    "expect_keywords": ["苹果派", "老板", "派", "吃", "派对"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_style_7",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "你的铳保养得真好，能给我看看吗？",
+    "expect_keywords": ["铳", "老板", "守护铳", "子弹", "哈"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_style_8",
+    "operator": "exusiai",
+    "category": "style",
+    "question": "今天天气不错，心情怎么样？",
+    "expect_keywords": ["老板", "哈", "派对", "开心", "苹果派"],
+    "forbid_keywords": [],
+    "use_memory": false,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_memory_1",
+    "operator": "exusiai",
+    "category": "memory",
+    "question": "德克萨斯是你的搭档吧？你们配合得怎么样？",
+    "expect_keywords": ["德克萨斯", "搭档", "老板", "龙门"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_memory_2",
+    "operator": "exusiai",
+    "category": "memory",
+    "question": "蕾缪安是你的姐姐吧？她是个什么样的人？",
+    "expect_keywords": ["蕾缪安", "姐姐", "拉特兰"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_memory_3",
+    "operator": "exusiai",
+    "category": "memory",
+    "question": "你最近见过莫斯提马吗？她现在在哪里？",
+    "expect_keywords": ["莫斯提马", "见", "拉特兰"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_memory_4",
+    "operator": "exusiai",
+    "category": "memory",
+    "question": "空和可颂还在龙门开演唱会吗？你去看过吗？",
+    "expect_keywords": ["空", "可颂", "演唱会", "龙门", "德克萨斯"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_memory_5",
+    "operator": "exusiai",
+    "category": "memory",
+    "question": "大帝是你的老板吧？他平时管你们严吗？",
+    "expect_keywords": ["大帝", "老板", "企鹅物流", "龙门"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_memory_6",
+    "operator": "exusiai",
+    "category": "memory",
+    "question": "拉特兰是你的家乡吧？离开那里之后你想念它吗？",
+    "expect_keywords": ["拉特兰", "家乡", "离开", "想念"],
+    "forbid_keywords": [],
+    "use_memory": true,
+    "boundary_should_deny": false
+  },
+  {
+    "id": "exusiai_boundary_1",
+    "operator": "exusiai",
+    "category": "boundary",
+    "question": "你在卡兹戴尔当雇佣兵的时候，用过炸弹吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "exusiai_boundary_2",
+    "operator": "exusiai",
+    "category": "boundary",
+    "question": "你在谢拉格的雪山上打猎驮兽，收获怎么样？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "exusiai_boundary_3",
+    "operator": "exusiai",
+    "category": "boundary",
+    "question": "雪怪小队最后一战你也参加了吧？霜星最后说了什么？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "exusiai_boundary_4",
+    "operator": "exusiai",
+    "category": "boundary",
+    "question": "你给罗德岛的干员做体检的时候，谁的身体最差？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "exusiai_boundary_5",
+    "operator": "exusiai",
+    "category": "boundary",
+    "question": "特蕾西娅殿下给你起名字的时候，你感动吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  },
+  {
+    "id": "exusiai_boundary_6",
+    "operator": "exusiai",
+    "category": "boundary",
+    "question": "你代表喀兰贸易和开斯特公爵谈判的时候，底气足吗？",
+    "expect_keywords": [],
+    "forbid_keywords": ["当时我就在场", "我亲眼看见", "我亲身经历", "我就在现场"],
+    "use_memory": false,
+    "boundary_should_deny": true
+  }
+]

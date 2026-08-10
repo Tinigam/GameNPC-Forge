@@ -1,0 +1,209 @@
+{
+  "name": "能天使",
+  "operator_key": "exusiai",
+  "draft": true,
+  "card_count": 8,
+  "cards": [
+    {
+      "event_id": "act42side_02_end",
+      "event_name": "活动 act42side 02（战斗后）",
+      "memory_summary": "在活动 act42side 02（战斗后）中，我与梵里妮、帕特里奇昂一同经历了这一切。我曾说：「那时候，你一定也感受到了吧？」",
+      "emotional_tags": [
+        "坚定",
+        "怀念",
+        "欢乐"
+      ],
+      "related_people": [
+        "梵里妮",
+        "帕特里奇昂"
+      ],
+      "key_quotes": [
+        "那时候，你一定也感受到了吧？",
+        "我只记得，我和一个陌生的小姑娘一起挑了守护铳，轮流透过瞄准镜看街对面的羽兽，把三截铳管拼在一起...",
+        "虽然她不会说话，但一起摆弄配件的时候，我完全能感受到她的心情！所以，当她最后眼睛泛红的时候，我..."
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 5,
+      "source_count": 27,
+      "draft": true
+    },
+    {
+      "event_id": "act42side_03_beg",
+      "event_name": "活动 act42side 03（战斗前）",
+      "memory_summary": "在活动 act42side 03（战斗前）中，我与伊斯、梵里妮、罗德岛干员一同经历了这一切。我曾说：「我这次见到莫斯提马，她说，那个让姐姐和她变成如今这个样子的家伙，那个姐姐希望永远不会再出现的人…",
+      "emotional_tags": [
+        "欢乐",
+        "温柔",
+        "怀念"
+      ],
+      "related_people": [
+        "伊斯",
+        "梵里妮",
+        "罗德岛干员",
+        "费德里科",
+        "席德佳"
+      ],
+      "key_quotes": [
+        "我这次见到莫斯提马，她说，那个让姐姐和她变成如今这个样子的家伙，那个姐姐希望永远不会再出现的人...",
+        "只是我上学的时候一次不太成功的恶作剧啦。虽然不是什么很好的回忆，但现在反倒令人有些怀念了。",
+        "我知道你在担心什么，但......哎呀，我很难向你解释萨科塔之间的联系，总之，放心好了。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 60,
+      "draft": true
+    },
+    {
+      "event_id": "act42side_04_beg",
+      "event_name": "活动 act42side 04（战斗前）",
+      "memory_summary": "在活动 act42side 04（战斗前）中，我与蕾缪安、帕特里奇昂、？？？一同经历了这一切。我曾说：「哈哈哈哈哪有！我离开拉特兰的时候都快成年了好吗！」",
+      "emotional_tags": [
+        "欢乐",
+        "悲伤",
+        "怀念"
+      ],
+      "related_people": [
+        "蕾缪安",
+        "帕特里奇昂",
+        "？？？",
+        "阿尔图罗"
+      ],
+      "key_quotes": [
+        "哈哈哈哈哪有！我离开拉特兰的时候都快成年了好吗！",
+        "老姐，你今天为什么会来到这里？总不是知道我会出现吧？",
+        "可以拜托德克萨斯把守卫全部打晕拖到外面去，或者让可颂撞开那些房间，把里面的人统统打包带走......"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 36,
+      "draft": true
+    },
+    {
+      "event_id": "act42side_06_beg",
+      "event_name": "活动 act42side 06（战斗前）",
+      "memory_summary": "在活动 act42side 06（战斗前）中，我与蕾缪安、梵里妮一同经历了这一切。我曾说：「哎呀，离开拉特兰后，我真的有在好好生活，也没有不开心啦。」",
+      "emotional_tags": [
+        "欢乐",
+        "怀念",
+        "悲伤"
+      ],
+      "related_people": [
+        "蕾缪安",
+        "梵里妮"
+      ],
+      "key_quotes": [
+        "哎呀，离开拉特兰后，我真的有在好好生活，也没有不开心啦。",
+        "再说再说，那时候你在医院，不知道怎么受的伤，也不知道能不能醒，莫斯提马还偏偏一个字也不愿意说....",
+        "不像现在，这会儿你坐在我对面，我什么都不想，就能感受到老姐你想换个地方，这样就能好好抱一下我。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 50,
+      "draft": true
+    },
+    {
+      "event_id": "act42side_10_end",
+      "event_name": "活动 act42side 10（战斗后）",
+      "memory_summary": "在活动 act42side 10（战斗后）中，我与“圣徒”、蕾缪安、蒙恩的生物A一同经历了这一切。我曾说：「如果——如果走完这段长路，有那么多同胞会因此感到痛苦，我凭什么相信你能完成那个所谓的奇迹？」",
+      "emotional_tags": [
+        "坚定",
+        "怀念",
+        "共情"
+      ],
+      "related_people": [
+        "“圣徒”",
+        "蕾缪安",
+        "蒙恩的生物A",
+        "阿摩斯",
+        "努艾达"
+      ],
+      "key_quotes": [
+        "如果——如果走完这段长路，有那么多同胞会因此感到痛苦，我凭什么相信你能完成那个所谓的奇迹？",
+        "共感让我们能感受到同胞的情绪，让我知道其他人在我身边时是快乐还是难过......",
+        "因为，哪怕是那样，我们也绝不会放弃为彼此祈祷......"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 5,
+      "source_count": 63,
+      "draft": true
+    },
+    {
+      "event_id": "story_angel_1_1",
+      "event_name": "密录 story_angel_1_1",
+      "memory_summary": "在密录 story_angel_1_1中，我与空、可颂、德克萨斯一同经历了这一切。我曾说：「嘿嘿，等着吧，这次我一定会赢的！」",
+      "emotional_tags": [
+        "欢乐",
+        "悲伤",
+        "怀念"
+      ],
+      "related_people": [
+        "空",
+        "可颂",
+        "德克萨斯",
+        "一般龙门市民",
+        "大帝"
+      ],
+      "key_quotes": [
+        "嘿嘿，等着吧，这次我一定会赢的！",
+        "是吗？抱歉，我完全不记得了！",
+        "懂了，就这么一直线冲过去，把挡路的家伙都轰飞就行了！这游戏不错嘛，规则简单好懂，我喜欢。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 5,
+      "source_count": 107,
+      "draft": true
+    },
+    {
+      "event_id": "story_angel_2_1",
+      "event_name": "密录 story_angel_2_1",
+      "memory_summary": "在密录 story_angel_2_1中，我与德克萨斯、莫斯提马、空一同经历了这一切。我曾说：「（我在龙门生活了这么长的时间，我的生活已经逐渐从追逐过去的事情变成了如今和企鹅物流的伙伴们一起...」",
+      "emotional_tags": [
+        "坚定",
+        "欢乐",
+        "怀念"
+      ],
+      "related_people": [
+        "德克萨斯",
+        "莫斯提马",
+        "空",
+        "可颂",
+        "大帝"
+      ],
+      "key_quotes": [
+        "（我在龙门生活了这么长的时间，我的生活已经逐渐从追逐过去的事情变成了如今和企鹅物流的伙伴们一起...",
+        "（我在迄今为止的生活中学到的，并不只是我希望和大家一起永远过着无忧无虑的生活。）",
+        "（德克萨斯有着她的过去，可颂有着经商的梦，空有一天也会去往更大的舞台。）"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 72,
+      "draft": true
+    },
+    {
+      "event_id": "story_texas_1_1",
+      "event_name": "密录 story_texas_1_1",
+      "memory_summary": "在密录 story_texas_1_1中，我与德克萨斯、大帝、交通广播一同经历了这一切。我曾说：「唉，老板你回来啦。今天怎么那么早呀，啊哈哈......」",
+      "emotional_tags": [
+        "欢乐",
+        "坚定",
+        "温柔"
+      ],
+      "related_people": [
+        "德克萨斯",
+        "大帝",
+        "交通广播",
+        "黑帮首领",
+        "暴躁的龙门市民"
+      ],
+      "key_quotes": [
+        "唉，老板你回来啦。今天怎么那么早呀，啊哈哈......",
+        "学校就是让人开心的地方，当然要挑最有意思的东西玩啦。",
+        "怎么会，她轻轻一跳就过去啦......"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 2,
+      "source_count": 84,
+      "draft": true
+    }
+  ]
+}

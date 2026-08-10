@@ -1,0 +1,208 @@
+{
+  "name": "银灰",
+  "operator_key": "silverash",
+  "draft": true,
+  "card_count": 8,
+  "cards": [
+    {
+      "event_id": "act14side_01_end",
+      "event_name": "活动 act14side 01（战斗后）",
+      "memory_summary": "在活动 act14side 01（战斗后）中，我与阿克托斯、菈塔托丝、恩雅一同经历了这一切。我曾说：「还是说，你竟不相信圣女大人会做出最公正的裁决，不相信祂在大地的代言者？」",
+      "emotional_tags": [
+        "坚定",
+        "悲伤",
+        "怀念"
+      ],
+      "related_people": [
+        "阿克托斯",
+        "菈塔托丝",
+        "恩雅",
+        "大长老",
+        "？？？"
+      ],
+      "key_quotes": [
+        "还是说，你竟不相信圣女大人会做出最公正的裁决，不相信祂在大地的代言者？",
+        "我起初以为，只要拿出成果，令各位看到希瓦艾什家的诚心，各位便能抛却成见，与我协手一同带领谢拉格前进。",
+        "但若为了遏止这令人心痛的事态，为了雪山三族的团结，作为耶拉冈德的子民，希瓦艾什家可以做出让步。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 100,
+      "draft": true
+    },
+    {
+      "event_id": "act14side_st04",
+      "event_name": "活动 act14side 04",
+      "memory_summary": "在活动 act14side 04中，我与诺希斯、切斯特、恩雅一同经历了这一切。我曾说：「并且，这是我过去的选择带来的结果，我会为这个选择负责。」",
+      "emotional_tags": [
+        "坚定",
+        "温柔",
+        "怀念"
+      ],
+      "related_people": [
+        "诺希斯",
+        "切斯特",
+        "恩雅"
+      ],
+      "key_quotes": [
+        "并且，这是我过去的选择带来的结果，我会为这个选择负责。",
+        "我可以对你多透露一些，我并没有吞并布朗陶家的打算，如果菈塔托丝愿意，她的权力不会比过去少多少。",
+        "谢拉格没有那么多时间。即便或许称不上富饶，也一定会有邻国盯上这片不受天灾侵扰的土地。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 68,
+      "draft": true
+    },
+    {
+      "event_id": "act30side_st03",
+      "event_name": "活动 act30side 03",
+      "memory_summary": "在活动 act30side 03中，我与锏、发言人莫布、休露丝一同经历了这一切。我曾说：「虽然您拒绝了我安排下属使用源石技艺来放大声音，但您使用的那件扩音用的小装置很好地完成了使命，甚...」",
+      "emotional_tags": [
+        "坚定"
+      ],
+      "related_people": [
+        "锏",
+        "发言人莫布",
+        "休露丝",
+        "征战骑士A",
+        "“灰礼帽”"
+      ],
+      "key_quotes": [
+        "虽然您拒绝了我安排下属使用源石技艺来放大声音，但您使用的那件扩音用的小装置很好地完成了使命，甚...",
+        "莫布先生，喀兰贸易希望能够与贵企业长久地展开合作，而非仅局限于这一次。",
+        "而我恩希欧迪斯邀请你，博士，只为观礼，不谈其他。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 63,
+      "draft": true
+    },
+    {
+      "event_id": "act46side_10_end",
+      "event_name": "活动 act46side 10（战斗后）",
+      "memory_summary": "在活动 act46side 10（战斗后）中，我与开斯特公爵、“灰礼帽”、维多利亚军官一同经历了这一切。我曾说：「非常抱歉，我们都相信，用武力手段来决定双方之间的合作模式本不是合理的做法。」",
+      "emotional_tags": [
+        "坚定",
+        "悲伤"
+      ],
+      "related_people": [
+        "开斯特公爵",
+        "“灰礼帽”",
+        "维多利亚军官",
+        "休露丝",
+        "阿尔贝塔"
+      ],
+      "key_quotes": [
+        "非常抱歉，我们都相信，用武力手段来决定双方之间的合作模式本不是合理的做法。",
+        "当然，为了让你们提供的援助收获等价的回报，维多利亚每年从谢拉格进口的商品必须足量才行——这个数...",
+        "只是，很多年后，人们要是谈论起开斯特公爵与无名小卒共同葬身在雪山下，那一定是属于开斯特，甚至是..."
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 60,
+      "draft": true
+    },
+    {
+      "event_id": "story_blackd_2_1",
+      "event_name": "密录 story_blackd_2_1",
+      "memory_summary": "在密录 story_blackd_2_1中，我与讯使、车站职员、拜松一同经历了这一切。我曾说：「但我会获得一个新的朋友，有趣的盟友，值得挑战的竞争对手。」",
+      "emotional_tags": [
+        "坚定",
+        "温柔"
+      ],
+      "related_people": [
+        "讯使",
+        "车站职员",
+        "拜松",
+        "村中老者"
+      ],
+      "key_quotes": [
+        "但我会获得一个新的朋友，有趣的盟友，值得挑战的竞争对手。",
+        "我现在还记得母亲一边哭一边说的话——",
+        "但我觉得他一定会反对，而且会拦住我，所以只找了你。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 2,
+      "source_count": 71,
+      "draft": true
+    },
+    {
+      "event_id": "story_gnosis_1_1",
+      "event_name": "密录 story_gnosis_1_1",
+      "memory_summary": "在密录 story_gnosis_1_1中，我与诺希斯、老师、野生驮兽一同经历了这一切。我曾说：「你想要离开谢拉格，是因为谢拉格太无聊了，我可以这么理解吧？」",
+      "emotional_tags": [
+        "欢乐",
+        "悲伤",
+        "共情"
+      ],
+      "related_people": [
+        "诺希斯",
+        "老师",
+        "野生驮兽",
+        "赏金猎人"
+      ],
+      "key_quotes": [
+        "你想要离开谢拉格，是因为谢拉格太无聊了，我可以这么理解吧？",
+        "我发现，看到这些书上的东西真的出现在我的眼前时，我会产生学习的动力。",
+        "虽然我能理解父亲说的，现在谢拉格太弱小了，我们在很多事情上只能妥协。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 96,
+      "draft": true
+    },
+    {
+      "event_id": "story_svrash_1_1",
+      "event_name": "密录 story_svrash_1_1",
+      "memory_summary": "在密录 story_svrash_1_1中，我与分公司经理、感染者员工？、感染者员工A一同经历了这一切。我曾说：「没错。你们已经向我证明了你们的镇痛剂确实有效，我希望能为我所有的感染者员工都购买一…",
+      "emotional_tags": [
+        "悲伤",
+        "坚定",
+        "愤怒"
+      ],
+      "related_people": [
+        "分公司经理",
+        "感染者员工？",
+        "感染者员工A",
+        "Medic",
+        "锏"
+      ],
+      "key_quotes": [
+        "没错。你们已经向我证明了你们的镇痛剂确实有效，我希望能为我所有的感染者员工都购买一份。",
+        "有诸多人对于购买药物这件事不理解，而这种不理解，最终转化成了对公司方针的阳奉阴违。",
+        "然而公司管理上的疏忽，以及管理人员的失职，却让药物没有正确地送到各位手上，对此，我感到十分痛心。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 3,
+      "source_count": 113,
+      "draft": true
+    },
+    {
+      "event_id": "story_svrash_2_1",
+      "event_name": "密录 story_svrash_2_1",
+      "memory_summary": "在密录 story_svrash_2_1中，我与感染者哥哥、贵族妹妹、术师干员一同经历了这一切。我曾说：「原来如此，你的“死讯”以及瓦尔顿子爵突然对感染者的深恶痛绝原来是由此而来。」",
+      "emotional_tags": [
+        "坚定",
+        "悲伤",
+        "共情"
+      ],
+      "related_people": [
+        "感染者哥哥",
+        "贵族妹妹",
+        "术师干员",
+        "凯尔希",
+        "感染者手下"
+      ],
+      "key_quotes": [
+        "原来如此，你的“死讯”以及瓦尔顿子爵突然对感染者的深恶痛绝原来是由此而来。",
+        "我想了很久，我不希望用复仇、希望、未来之类的词语来回答这个问题。",
+        "只可惜，在我离开这里后，忽然传来了他被感染者袭击而死的噩耗。"
+      ],
+      "impact_on_character": "",
+      "emotional_intensity": 5,
+      "source_count": 185,
+      "draft": true
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[模型] 正在加载基座模型 Qwen/Qwen2.5-1.5B-Instruct（device=cuda, dtype=torch.bfloat16）...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 11785.38it/s]
+[LoRA] 已向 56 个线性层注入 LoRA（target=['q_proj', 'v_proj'], r=8, alpha=16）
+[模型] 参数冻结完成：可训练 1,089,536 / 总 1,544,803,840（0.071%）
+[数据] 已加载 DPO 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\dpo_amiya_train.jsonl：98 对
+[LoRA] 已从 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\amiya 加载 56 层 adapter 权重
+
+============================================================
+[DPO] 开始训练干员：amiya（98 个偏好对，beta=0.1）
+============================================================
+[DPO][amiya] epoch 1 结束，loss=0.3217，reward_margin=15.6914
+[DPO][amiya] epoch 2 结束，loss=0.2088，reward_margin=20.5912
+[DPO][amiya] epoch 3 step 20  loss=0.1861  reward_margin=22.2294
+[DPO][amiya] epoch 3 结束，loss=0.1851，reward_margin=21.9813
+[DPO][amiya] epoch 4 结束，loss=0.1525，reward_margin=23.8140
+[DPO][amiya] epoch 5 结束，loss=0.1324，reward_margin=26.4356
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\amiya（56 层）
+[数据] 已加载 DPO 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\dpo_kaltsit_train.jsonl：101 对
+[LoRA] 已从 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\kaltsit 加载 56 层 adapter 权重
+
+============================================================
+[DPO] 开始训练干员：kaltsit（101 个偏好对，beta=0.1）
+============================================================
+[DPO][kaltsit] epoch 1 结束，loss=0.4405，reward_margin=11.5156
+[DPO][kaltsit] epoch 2 结束，loss=0.3319，reward_margin=14.2568
+[DPO][kaltsit] epoch 3 step 20  loss=0.2714  reward_margin=16.5702
+[DPO][kaltsit] epoch 3 结束，loss=0.2529，reward_margin=17.4960
+[DPO][kaltsit] epoch 4 结束，loss=0.1883，reward_margin=21.1866
+[DPO][kaltsit] epoch 5 结束，loss=0.1536，reward_margin=25.7223
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\kaltsit（56 层）
+[数据] 已加载 DPO 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\dpo_silverash_train.jsonl：99 对
+[LoRA] 已从 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\silverash 加载 56 层 adapter 权重
+
+============================================================
+[DPO] 开始训练干员：silverash（99 个偏好对，beta=0.1）
+============================================================
+[DPO][silverash] epoch 1 结束，loss=0.3226，reward_margin=16.9393
+[DPO][silverash] epoch 2 结束，loss=0.2468，reward_margin=19.4734
+[DPO][silverash] epoch 3 step 20  loss=0.2094  reward_margin=22.0863
+[DPO][silverash] epoch 3 结束，loss=0.1845，reward_margin=24.2401
+[DPO][silverash] epoch 4 结束，loss=0.1621，reward_margin=24.6800
+[DPO][silverash] epoch 5 结束，loss=0.1387，reward_margin=27.0763
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\silverash（56 层）
+[数据] 已加载 DPO 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\dpo_w_train.jsonl：99 对
+[LoRA] 已从 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\w 加载 56 层 adapter 权重
+
+============================================================
+[DPO] 开始训练干员：w（99 个偏好对，beta=0.1）
+============================================================
+[DPO][w] epoch 1 结束，loss=0.4076，reward_margin=13.9586
+[DPO][w] epoch 2 结束，loss=0.2614，reward_margin=18.8899
+[DPO][w] epoch 3 step 20  loss=0.2114  reward_margin=22.3461
+[DPO][w] epoch 3 结束，loss=0.2933，reward_margin=19.5690
+[DPO][w] epoch 4 结束，loss=0.1717，reward_margin=25.0141
+[DPO][w] epoch 5 结束，loss=0.1397，reward_margin=28.9691
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\w（56 层）
+[数据] 已加载 DPO 数据 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\data\processed\by_operator\dpo_exusiai_train.jsonl：101 对
+[LoRA] 已从 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\exusiai 加载 56 层 adapter 权重
+
+============================================================
+[DPO] 开始训练干员：exusiai（101 个偏好对，beta=0.1）
+============================================================
+[DPO][exusiai] epoch 1 结束，loss=0.3950，reward_margin=11.5367
+[DPO][exusiai] epoch 2 结束，loss=0.3055，reward_margin=15.2386
+[DPO][exusiai] epoch 3 step 20  loss=0.2788  reward_margin=16.4925
+[DPO][exusiai] epoch 3 结束，loss=0.2701，reward_margin=16.4362
+[DPO][exusiai] epoch 4 结束，loss=0.2284，reward_margin=19.4178
+[DPO][exusiai] epoch 5 结束，loss=0.1935，reward_margin=20.9938
+[LoRA] adapter 已保存到 C:\WorkSpace\Projects\GameNPC-Forge-Arknight\checkpoints\lora\exusiai（56 层）
+
+[DPO] 全部干员处理完毕。

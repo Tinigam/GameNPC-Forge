@@ -98,6 +98,72 @@ def chart_loss_curves():
     print("[图表] loss_curves.png")
 
 
+def chart_loss_curves_4b8bit():
+    """图 1b：4B 8-bit 主线（r18 收官权重）的 SFT val_loss 与 DPO loss/reward_margin。
+
+    训练曾中断续跑，日志分散在多个文件；按时间顺序解析，同一 (operator, epoch)
+    以后出现的记录为准（被中止的旧尝试自动被续跑结果覆盖）。
+    """
+    log_files = [
+        ROOT / "logs" / "train_8bit_exusiai.log",
+        ROOT / "logs" / "train_8bit_all.log",
+        ROOT / "logs" / "train_8bit_rest.log",
+        ROOT / "logs" / "train_8bit_rest2.log",
+        ROOT / "logs" / "train_8bit_rest3.log",
+    ]
+    sft = {op: {} for op in OPERATORS}  # op -> {epoch: val_loss}
+    dpo = {op: {} for op in OPERATORS}  # op -> {epoch: (loss, margin)}
+    pat_sft = re.compile(r"\[SFT\]\[(\w+)\] epoch (\d+) 结束，val_loss=([\d.]+)")
+    pat_dpo = re.compile(r"\[DPO\]\[(\w+)\] epoch (\d+) 结束，loss=([\d.]+)，reward_margin=([-\d.]+)")
+    for path in log_files:
+        if not path.exists():
+            print(f"[警告] 日志缺失，跳过：{path}")
+            continue
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            m = pat_sft.search(line)
+            if m and m.group(1) in sft:
+                sft[m.group(1)][int(m.group(2))] = float(m.group(3))
+                continue
+            m = pat_dpo.search(line)
+            if m and m.group(1) in dpo:
+                dpo[m.group(1)][int(m.group(2))] = (float(m.group(3)), float(m.group(4)))
+
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
+    for op, epochs in sft.items():
+        if epochs:
+            xs = sorted(epochs)
+            axes[0].plot(xs, [epochs[e] for e in xs], marker="o", ms=4,
+                         label=OP_CN[op], color=COLORS[op])
+    axes[0].set_title("SFT：验证集 loss（4B 8-bit，10 epoch）")
+    axes[0].set_xlabel("epoch")
+    axes[0].set_ylabel("val_loss")
+    axes[0].legend()
+    axes[0].grid(alpha=0.3)
+
+    for op, epochs in dpo.items():
+        if epochs:
+            xs = sorted(epochs)
+            axes[1].plot(xs, [epochs[e][0] for e in xs], marker="o", ms=4,
+                         label=OP_CN[op], color=COLORS[op])
+            axes[2].plot(xs, [epochs[e][1] for e in xs], marker="s", ms=4,
+                         label=OP_CN[op], color=COLORS[op])
+    axes[1].set_title("DPO：训练 loss（4B 8-bit，5 epoch）")
+    axes[1].set_xlabel("epoch")
+    axes[1].set_ylabel("loss")
+    axes[1].legend()
+    axes[1].grid(alpha=0.3)
+    axes[2].set_title("DPO：reward_margin（chosen 优于 rejected 的程度，越高越好）")
+    axes[2].set_xlabel("epoch")
+    axes[2].set_ylabel("reward_margin")
+    axes[2].legend()
+    axes[2].grid(alpha=0.3)
+
+    fig.tight_layout()
+    fig.savefig(EXP / "loss_curves_4b8bit.png", dpi=150)
+    plt.close(fig)
+    print("[图表] loss_curves_4b8bit.png")
+
+
 def load_summary(path: Path) -> dict:
     """读评测结果 json，返回 {operator: {category: (得分, 满分), ...}, ...}。"""
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -227,6 +293,7 @@ def chart_blind():
 
 if __name__ == "__main__":
     chart_loss_curves()
+    chart_loss_curves_4b8bit()
     chart_base_sft_dpo()
     chart_version_trajectory()
     chart_blind()

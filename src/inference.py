@@ -25,6 +25,7 @@ adapter 切换逻辑：
 import json
 import random
 import re
+from collections import Counter
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -44,6 +45,238 @@ _BAD_PATTERNS = re.compile(
 
 _ASCII_LETTER = re.compile(r"[A-Za-z]")
 
+# 迭代 1（r13 判词后）：中文重复失控检测。
+# r13 暴露 v6 体检盲区——能天使「老板！×100」、银灰同句复读、排比爆炸
+# （「没当过…没当过…」×40）全部放行。三档检测：
+_REPEAT_CONSECUTIVE = re.compile(r"(.{2,20}?)\1{3,}", re.S)  # 同片段连续 ≥4 次
+_REPEAT_SPLIT = re.compile(r"[，。！？!?,…~～\n—\"'（）()、；;：:]")
+
+
+def _has_repetition(reply: str) -> bool:
+    """重复失控三档检测，命中任一判 True。
+
+    1. 同一 2-20 字符片段连续出现 ≥4 次（「老板！老板！老板！…」）；
+       阈值 4 而非 3：三连「哈哈哈」算角色笑，四连以上基本是失控；
+    2. 按标点切分后，同一 ≥4 字分句全文出现 ≥3 次（同句复读）；
+    3. 长回复（>80 字）中某 3 字片段出现 ≥6 次（排比式爆炸，分句各不同
+       但共享前缀，前两档抓不到）。
+    """
+    if _REPEAT_CONSECUTIVE.search(reply):
+        return True
+    clauses = [c.strip() for c in _REPEAT_SPLIT.split(reply) if len(c.strip()) >= 4]
+    if clauses and Counter(clauses).most_common(1)[0][1] >= 3:
+        return True
+    if len(reply) > 60:
+        trigrams = Counter(reply[i:i + 3] for i in range(len(reply) - 2))
+        if trigrams.most_common(1)[0][1] >= 6:
+            return True
+    return False
+
+
+def _truncate_at_repetition(reply: str) -> str:
+    """截断到重复失控的起点，保住爆炸前的可读内容（迭代 2 兜底用）。
+
+    取三种重复模式的最早发作点：
+    1. 连续重复：第一个 _REPEAT_CONSECUTIVE 命中的起点；
+    2. 同句复读：最高频分句（≥3 次）的第 2 次出现位置；
+    3. 排比爆炸：最热 3 字片段（≥6 次）的第 4 次出现位置。
+    截断后若末尾是不完整分句（非标点结尾），回退到上一个句读点。
+    """
+    cuts = []
+    m = _REPEAT_CONSECUTIVE.search(reply)
+    if m:
+        cuts.append(m.start())
+
+    clauses = [c.strip() for c in _REPEAT_SPLIT.split(reply) if len(c.strip()) >= 4]
+    if clauses:
+        top, cnt = Counter(clauses).most_common(1)[0]
+        if cnt >= 3:
+            first = reply.find(top)
+            second = reply.find(top, first + len(top))
+            if second != -1:
+                cuts.append(second)
+
+    if len(reply) > 60:
+        trigrams = Counter(reply[i:i + 3] for i in range(len(reply) - 2))
+        top3, cnt3 = trigrams.most_common(1)[0]
+        if cnt3 >= 6:
+            pos, occurrences = 0, 0
+            while occurrences < 3:  # 找到第 4 次出现的位置
+                pos = reply.find(top3, pos)
+                if pos == -1:
+                    break
+                occurrences += 1
+                if occurrences == 3:
+                    nxt = reply.find(top3, pos + 1)
+                    if nxt != -1:
+                        cuts.append(nxt)
+                    break
+                pos += 1
+
+    if not cuts:
+        return reply
+    cut = min(cuts)
+    head = reply[:cut].rstrip()
+    # 末尾不是句读符号则回退到上一个句读点，避免半句话
+    if head and head[-1] not in "。！？!?\n":
+        for sep in ("。", "！", "？", "!", "?", "\n", "…", "~", "～"):
+            idx = head.rfind(sep)
+            if idx > 0:
+                head = head[:idx + 1]
+                break
+    return head or reply
+
+
+# 迭代 3（r15 判词后）：剧情专名纠错词典。
+# r15 确诊新主错类——低频专名错字（特蕾西亚/拉特安/德克萨克斯/卡兹戴），
+# 1.7B bf16 时代无此现象，疑似 4-bit nf4 量化对低频 token 的精度损伤。
+# 三档温度重采样对系统性错字无效，改为后处理编辑距离 ≤1 近形自动改正。
+# 只收 ≥3 字的专名（2 字名如「霜星」编辑距离 1 的误伤面太大）。
+_PROPER_NOUNS = [
+    "特蕾西娅", "维什戴尔", "恩希欧迪斯", "可露希尔", "德克萨斯", "莫斯提马",
+    "卡兹戴尔", "拉特兰", "谢拉格", "罗德岛", "萨卡兹", "弑君者", "塔露拉",
+    "赫德雷", "伊内丝", "华法琳", "蕾缪安", "诺希斯", "阿米娅", "凯尔希",
+    "能天使", "整合运动", "喀兰贸易", "企鹅物流", "苹果派", "Mon3tr",
+]
+
+# r18 判词后补充：模型实际产出过的、编辑距离为 2 的错写（le1 滑窗够不着），
+# 逐条收录显式映射。不放开 le2 通用规则——「整合资源」与「整合运动」的
+# 汉明距离也是 2，放开必然误伤正常文本。
+_PROPER_NOUN_VARIANTS = {
+    "特蕾茜亚": "特蕾西娅",  # r18 #10：茜/西 + 亚/娅 两字同错
+}
+
+
+def _edit_distance_le1(a: str, b: str) -> bool:
+    """a 与 b 的编辑距离是否恰好为 1（替换/插入/删除单字符）。"""
+    la, lb = len(a), len(b)
+    if a == b or abs(la - lb) > 1:
+        return False
+    if la == lb:
+        return sum(1 for x, y in zip(a, b) if x != y) == 1
+    if la < lb:  # 保证 a 是较长的那个
+        a, b, la, lb = b, a, lb, la
+    i = j = 0
+    skipped = False
+    while i < la and j < lb:
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+        elif not skipped:
+            skipped = True
+            i += 1
+        else:
+            return False
+    return True
+
+
+def _swallow_residue(chars: str, i: int) -> int:
+    """替换修复后吞掉紧随的短 ASCII 字母残段（≤3 字母且后接非字母数字）。
+
+    r18 四验：模型把「特蕾西娅」写成「特蕾西ńska」，4 字窗口 le1 换掉
+    「特蕾西ń」后残段「ska」幸存，拼成「特蕾西娅ska」。只在替换路径
+    调用（精确匹配不动——「能天使啊」的语气词是正常文本）；限 ≤3 字母
+    且后面不是字母/数字，确保吞的是碎片而不是完整英文单词。
+    """
+    j = i
+    while j < len(chars) and chars[j].isascii() and chars[j].isalpha():
+        j += 1
+    if 0 < j - i <= 3 and (j >= len(chars) or not (chars[j].isascii() and chars[j].isalnum())):
+        return j
+    return i
+
+
+def _fix_proper_nouns(reply: str) -> str:
+    """滑窗扫描：与词典中某专名编辑距离恰为 1 的片段替换为该专名。
+
+    每个位置先做精确匹配（命中原样保留并跳过），再按 n+1 → n → n-1
+    顺序检查窗口（n = 专名长度，先长后短：「德克萨克斯」必须先以
+    n+1 窗口整体命中，否则会被 n 窗口截成「德克萨斯」+残留「斯」）。
+    三道防误伤：
+    - 精确优先：正常出现的专名（如「能天使啊」「罗德岛。」里的专名）
+      先被整段吞掉，不会触发 n+1 窗口把尾字吃掉；
+    - n+1 窗口若去掉首字即为专名（如「在拉特兰」），跳过——真实错字
+      几乎不会是在专名正前方多插一字；
+    - n-1 窗口若是专名的前缀（如「特蕾西」「卡兹戴」），跳过——这种
+      情况多半是专名最后一个字本身是错字（「特蕾西亚」），应由 n 窗口
+      整体处理；宁可漏修「卡兹戴」这类词尾缺字，也不制造乱改。
+    编辑距离为 2 的已知错写（le1 够不着）在精确匹配之后、滑窗之前
+    走 _PROPER_NOUN_VARIANTS 显式映射整体替换，不放开 le2 通用规则。
+    """
+    chars = reply
+    out = []
+    i = 0
+    while i < len(chars):
+        exact = next((noun for noun in _PROPER_NOUNS if chars.startswith(noun, i)), None)
+        if exact is not None:
+            end = i + len(exact)
+            if any(ord(c) < 128 for c in exact):
+                # 含 ASCII 的专名（Mon3tr）紧跟多余字母/数字串，是量化噪字，
+                # 整串吞掉（r18 实证：模型会连噪两个字符，Mon3tree 吞一个
+                # 仍剩 Mon3tre）。CJK 专名不走这条——「能天使啊」的语气词
+                # 是正常文本。
+                while end < len(chars) and chars[end].isascii() and chars[end].isalnum():
+                    end += 1
+            out.append(exact)
+            i = end
+            continue
+        # 已知变体直查（编辑距离 2 的实错收录表），命中直接整体替换
+        variant = next((v for v in _PROPER_NOUN_VARIANTS if chars.startswith(v, i)), None)
+        if variant is not None:
+            out.append(_PROPER_NOUN_VARIANTS[variant])
+            i += len(variant)
+            i = _swallow_residue(chars, i)
+            continue
+        replaced = False
+        for noun in _PROPER_NOUNS:
+            n = len(noun)
+            for wlen in (n + 1, n, n - 1):
+                if wlen < 2 or i + wlen > len(chars):
+                    continue
+                window = chars[i:i + wlen]
+                if wlen == n + 1 and window[1:] == noun:
+                    continue  # 前缀多一字（「在拉特兰」），不是错字
+                if wlen == n - 1 and noun.startswith(window):
+                    continue  # 专名前缀，留给 n 窗口处理或放弃
+                if (wlen == n and window[1:] == noun[1:]
+                        and any(other.startswith(window[1:]) for other in _PROPER_NOUNS)):
+                    # 「在卡兹」这类：首字错配命中「萨卡兹」，但窗口后缀
+                    # 「卡兹」本身是另一专名（卡兹戴尔）的前缀，实为
+                    # 「在」+残词，跳过
+                    continue
+                if (wlen == n and window[:-1] == noun[:-1]
+                        and window[-1] in "的地得了呢吧啊呀嘛噢哦。，！？；：…"):
+                    # 「卡兹戴的」这类：专名词尾缺字 + 语气词，补全专名、
+                    # 保留语气词（只消费 n-1 字），不当成尾字错写吃掉
+                    out.append(noun)
+                    i += n - 1
+                    replaced = True
+                    break
+                if _edit_distance_le1(window, noun):
+                    out.append(noun)
+                    i += wlen
+                    if any(ord(c) < 128 for c in noun):
+                        # 替换路径同样吞掉尾部噪字串（r18 三验：原文是
+                        # M0n3tre——6 字窗口 le1 换成 Mon3tr 后，尾随的
+                        # e 不在窗口内，精确分支的吞字够不着它）
+                        while i < len(chars) and chars[i].isascii() and chars[i].isalnum():
+                            i += 1
+                    else:
+                        i = _swallow_residue(chars, i)
+                    replaced = True
+                    break
+            if replaced:
+                break
+        if not replaced:
+            out.append(chars[i])
+            i += 1
+    result = "".join(out)
+    if result != reply:
+        # 留证：判词考古多次被"输出已是修后状态"误导（Mon3tre 悬案），
+        # 凡是做过替换就把原文打出来，日志里永远能追到模型裸输出
+        print(f"[专名纠错] 原文: {reply}")
+    return result
+
 
 def _bad_reply(reply: str) -> bool:
     """体检：回复是否含有上述系统错误模式。命中则值得重采样。
@@ -54,6 +287,8 @@ def _bad_reply(reply: str) -> bool:
     if not reply:
         return False
     if _BAD_PATTERNS.search(reply):
+        return True
+    if _has_repetition(reply):
         return True
     letters = len(_ASCII_LETTER.findall(reply))
     return letters / len(reply) > 0.4
@@ -132,7 +367,9 @@ class NPCManager:
                  memory_dir="data/memory_indices",
                  use_memory: bool = True,
                  persona_mode: str = "blended",
-                 personas_dir="data/personas"):
+                 personas_dir="data/personas",
+                 load_in_4bit: bool = False,  # 4B QLoRA 支线：与训练时的量化方式一致
+                 load_in_8bit: bool = False):  # 8-bit 对照实验：与训练时的量化方式一致
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.data_dir = _resolve(data_dir)
         self.ckpt_dir = _resolve(ckpt_dir)
@@ -153,7 +390,8 @@ class NPCManager:
 
         print(f"[推理] 正在初始化（device={self.device}）...")
         self.tokenizer = load_tokenizer(model_name)
-        self.model = load_base_model(model_name, self.device)
+        self.model = load_base_model(model_name, self.device, load_in_4bit=load_in_4bit,
+                                     load_in_8bit=load_in_8bit)
         self.model.eval()  # 推理模式：关掉 dropout 等训练行为
 
         self._lora_applied = False   # apply_lora 是否已执行（只做一次）
@@ -413,11 +651,14 @@ class NPCManager:
             if not _bad_reply(reply):
                 if attempt:
                     print(f"[体检] 第 {attempt+1} 次采样通过（前 {attempt} 次命中系统错误模式）")
-                return reply
+                return _fix_proper_nouns(reply)
             if best is None:
                 best = reply  # 留一版兜底，避免极端情况下无输出
-        print("[体检] 3 次采样均命中系统错误模式，返回首版兜底")
-        return best
+        # 迭代 2（r14 判词后）：能天使爆炸是权重级（三档温度全炸），
+        # 兜底不再返回爆炸全文，而是截断到重复起点，保住前半截可读内容。
+        truncated = _truncate_at_repetition(best)
+        print(f"[体检] 3 次采样均命中系统错误模式，返回截断兜底（{len(best)} -> {len(truncated)} 字）")
+        return _fix_proper_nouns(truncated)
 
     def _generate_once(self, inputs, temperature: float) -> str:
         """单次采样生成，返回解码后的新文本（不含 prompt 回显）。"""
@@ -434,6 +675,11 @@ class NPCManager:
                 temperature=temperature,
                 top_p=0.9,
                 repetition_penalty=1.1,
+                # 迭代 2（r14 判词后）：能天使爆炸是权重级，体检+重采样防不住，
+                # 在生成阶段加硬约束——任意 4-gram 不允许重复出现，
+                # 从采样源头堵死 n-gram 循环。取 4 而非 3：中文 3-gram 偏短，
+                # 「博士你」「我不是」这类自然搭配可能被误伤。
+                no_repeat_ngram_size=4,
                 pad_token_id=self.tokenizer.eos_token_id,
             )
 

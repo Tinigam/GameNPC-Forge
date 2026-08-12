@@ -155,6 +155,10 @@ def main():
                         help="结果明细输出路径")
     parser.add_argument("--ckpt-dir", default="checkpoints/lora",
                         help="LoRA adapter 目录；指向空目录即可评测'基座（无微调）'对照组")
+    parser.add_argument("--model-name", default="Qwen/Qwen3-1.7B",
+                        help="基座模型（须与训练时一致）")
+    parser.add_argument("--load-in-4bit", action="store_true",
+                        help="以 4-bit nf4 量化加载基座（4B QLoRA 支线评测用）")
     args = parser.parse_args()
 
     questions_path = _resolve(args.questions)
@@ -174,7 +178,8 @@ def main():
     selected = [q for q in questions if q["operator"] in operators]
     print(f"[评测] 干员：{operators}，共 {len(selected)} 题。")
 
-    manager = NPCManager(ckpt_dir=args.ckpt_dir)  # 基座 + tokenizer 加载一次，逐题复用
+    manager = NPCManager(ckpt_dir=args.ckpt_dir, model_name=args.model_name,
+                         load_in_4bit=args.load_in_4bit)  # 基座 + tokenizer 加载一次，逐题复用
 
     results = run_eval(questions, operators, manager)
     summary = summarize(results)

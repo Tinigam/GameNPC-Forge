@@ -26,6 +26,7 @@ CLI：
 
 import argparse
 import math
+import shutil
 import sys
 from functools import partial
 from pathlib import Path
@@ -39,11 +40,11 @@ from torch.utils.data import DataLoader
 try:
     from src.lora import apply_lora, disable_lora, load_lora, save_lora
     from src.model_utils import load_base_model, load_tokenizer, freeze_base_except_lora
-    from src.data import DPODataset, dpo_collate_fn, IGNORE_INDEX
+    from src.data import DPODataset, dpo_collate_fn, IGNORE_INDEX, LengthGroupedSampler
 except ImportError:
     from lora import apply_lora, disable_lora, load_lora, save_lora
     from model_utils import load_base_model, load_tokenizer, freeze_base_except_lora
-    from data import DPODataset, dpo_collate_fn, IGNORE_INDEX
+    from data import DPODataset, dpo_collate_fn, IGNORE_INDEX, LengthGroupedSampler
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -66,6 +67,7 @@ def load_config(config_path) -> dict:
 
     cfg.setdefault("model_name", "Qwen/Qwen3-1.7B")
     cfg.setdefault("load_in_4bit", False)  # QLoRA 开关，须与 SFT 一致
+    cfg.setdefault("load_in_8bit", False)  # 8-bit 对照实验开关，须与 SFT 一致
     cfg.setdefault("data_dir", "data/processed")
     cfg.setdefault("operators", DEFAULT_OPERATORS)
     cfg.setdefault("beta", 0.1)
@@ -140,20 +142,66 @@ def train_one_operator(model, tokenizer, operator: str, cfg: dict, device: str) 
 
     pad_id = tokenizer.pad_token_id
     collate = partial(dpo_collate_fn, pad_id=pad_id)
-    train_loader = DataLoader(train_set, batch_size=cfg["batch_size"], shuffle=True, collate_fn=collate)
+    # 阶段二提速：按长度分组采样（取 chosen/rejected 较长者为分组依据）
+    train_lengths = [
+        max(len(train_set[i]["chosen_input_ids"]), len(train_set[i]["rejected_input_ids"]))
+        for i in range(len(train_set))
+    ]
+    sampler = LengthGroupedSampler(train_lengths, cfg["batch_size"])
+    train_loader = DataLoader(train_set, batch_size=cfg["batch_size"],
+                              sampler=sampler, collate_fn=collate)
 
-    # 灌入该干员的 SFT adapter 权重作为 DPO 的起点
-    load_lora(model, adapter_dir)
+    # 断点续训：每个 epoch 结束把 adapter + 优化器状态写进 dpo_train_state.pt，
+    # 进程被杀后重跑同一命令即可从上一个 epoch 边界继续。
+    # sig 是关键超参签名——改了配置旧存档自动作废从头训，防止误续。
+    state_file = adapter_dir / "dpo_train_state.pt"
+    sig = {k: cfg.get(k) for k in ("model_name", "lr", "epochs", "batch_size",
+                                   "grad_accum", "max_len", "beta",
+                                   "load_in_4bit", "load_in_8bit")}
+    resume_state = None
+    if not cfg.get("_fresh") and state_file.exists():
+        try:
+            # 本地自产存档，weights_only=False 允许优化器状态里的 python 标量
+            st = torch.load(state_file, map_location="cpu", weights_only=False)
+            if st.get("sig") == sig:
+                resume_state = st
+        except Exception as e:
+            print(f"[DPO][{operator}] 警告：存档读取失败（{e}），将从头训练。")
+    if resume_state and resume_state.get("epoch", 0) >= cfg["epochs"]:
+        print(f"[DPO][{operator}] 已完成全部 {cfg['epochs']} 个 epoch，跳过。"
+              f"想从头重训请加 --fresh。")
+        return True
+
+    if resume_state:
+        # 灌入存档里的半截 DPO 权重继续训
+        load_lora(model, adapter_dir)
+        start_epoch = resume_state["epoch"]
+        print(f"[DPO][{operator}] 检测到存档，从 epoch {start_epoch + 1} 续训。")
+    else:
+        # 首次跑 DPO 前先备份 SFT adapter：DPO 的按 epoch 存档会覆盖
+        # adapter.pt，没有备份的话，杀掉后想从头重跑 DPO 会误从半截
+        # DPO 权重出发。备份已存在则说明上次中断过，先恢复 SFT 起点。
+        src_adapter = adapter_dir / "adapter.pt"
+        backup = adapter_dir / "adapter_sft_backup.pt"
+        if not backup.exists() and src_adapter.exists():
+            shutil.copy2(src_adapter, backup)
+        elif backup.exists():
+            shutil.copy2(backup, src_adapter)
+        # 灌入该干员的 SFT adapter 权重作为 DPO 的起点
+        load_lora(model, adapter_dir)
+        start_epoch = 0
 
     trainable_params = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(trainable_params, lr=cfg["lr"])
+    if resume_state:
+        optimizer.load_state_dict(resume_state["optimizer"])
 
     print(f"\n{'=' * 60}\n[DPO] 开始训练干员：{operator}"
           f"（{len(train_set)} 个偏好对，beta={cfg['beta']}）\n{'=' * 60}")
 
     model.train()
     global_step = 0
-    for epoch in range(cfg["epochs"]):
+    for epoch in range(start_epoch, cfg["epochs"]):
         epoch_loss, epoch_margin, n_update = 0.0, 0.0, 0
         accum_loss, accum_margin, accum_count = 0.0, 0.0, 0
 
@@ -196,7 +244,13 @@ def train_one_operator(model, tokenizer, operator: str, cfg: dict, device: str) 
               f"loss={epoch_loss / max(1, n_update):.4f}，"
               f"reward_margin={epoch_margin / max(1, n_update):.4f}")
 
-    # 保存覆盖回同一 adapter 目录（DPO 结果取代 SFT 结果）
+        # 按 epoch 存档：adapter + 优化器状态，进程被杀也能从这里续训
+        save_lora(model, adapter_dir)
+        torch.save({"sig": sig, "epoch": epoch + 1,
+                    "optimizer": optimizer.state_dict()}, state_file)
+
+    # 保存覆盖回同一 adapter 目录（DPO 结果取代 SFT 结果；
+    # 循环里每轮已存，最后再落一次确保完整）
     save_lora(model, adapter_dir)
     return True
 
@@ -206,9 +260,12 @@ def main():
     parser.add_argument("--config", default="configs/dpo.yaml", help="配置文件路径")
     parser.add_argument("--operator", default=None,
                         help="只训练某一个干员（如 amiya）；不指定则训练配置里的全部干员")
+    parser.add_argument("--fresh", action="store_true",
+                        help="忽略断点存档，从 SFT adapter 从头重训（默认自动续训）")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    cfg["_fresh"] = args.fresh
     operators = [args.operator] if args.operator else cfg["operators"]
     unknown = [op for op in operators if op not in DEFAULT_OPERATORS]
     if unknown:
@@ -217,7 +274,8 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     tokenizer = load_tokenizer(cfg["model_name"])
-    model = load_base_model(cfg["model_name"], device, load_in_4bit=cfg["load_in_4bit"])
+    model = load_base_model(cfg["model_name"], device, load_in_4bit=cfg["load_in_4bit"],
+                            load_in_8bit=cfg["load_in_8bit"])
     lora_cfg = cfg["lora"]
     apply_lora(model,
                target_modules=tuple(lora_cfg["target_modules"]),

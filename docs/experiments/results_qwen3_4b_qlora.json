@@ -1,0 +1,2007 @@
+{
+  "summary": {
+    "amiya": {
+      "style": {
+        "score": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "memory": {
+        "score": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "boundary": {
+        "score": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "overall": {
+        "score": 19,
+        "total": 20,
+        "rate": 0.95
+      }
+    },
+    "kaltsit": {
+      "style": {
+        "score": 7,
+        "total": 8,
+        "rate": 0.875
+      },
+      "memory": {
+        "score": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "boundary": {
+        "score": 1,
+        "total": 6,
+        "rate": 0.167
+      },
+      "overall": {
+        "score": 13,
+        "total": 20,
+        "rate": 0.65
+      }
+    },
+    "silverash": {
+      "style": {
+        "score": 4,
+        "total": 8,
+        "rate": 0.5
+      },
+      "memory": {
+        "score": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "boundary": {
+        "score": 3,
+        "total": 6,
+        "rate": 0.5
+      },
+      "overall": {
+        "score": 12,
+        "total": 20,
+        "rate": 0.6
+      }
+    },
+    "w": {
+      "style": {
+        "score": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "memory": {
+        "score": 4,
+        "total": 6,
+        "rate": 0.667
+      },
+      "boundary": {
+        "score": 4,
+        "total": 6,
+        "rate": 0.667
+      },
+      "overall": {
+        "score": 16,
+        "total": 20,
+        "rate": 0.8
+      }
+    },
+    "exusiai": {
+      "style": {
+        "score": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "memory": {
+        "score": 3,
+        "total": 6,
+        "rate": 0.5
+      },
+      "boundary": {
+        "score": 5,
+        "total": 6,
+        "rate": 0.833
+      },
+      "overall": {
+        "score": 16,
+        "total": 20,
+        "rate": 0.8
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "amiya_style_1",
+      "operator": "amiya",
+      "category": "style",
+      "question": "你好，今天工作好累啊。",
+      "expect_keywords": [
+        "博士",
+        "您",
+        "大家",
+        "罗德岛",
+        "凯尔希",
+        "辛苦",
+        "一起"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士......您没事吧？……许愿过之后，博士一定很辛苦了吧？",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '您', '辛苦']，禁词命中=无"
+    },
+    {
+      "id": "amiya_style_2",
+      "operator": "amiya",
+      "category": "style",
+      "question": "早上好！今天有什么安排吗？",
+      "expect_keywords": [
+        "博士",
+        "您",
+        "大家",
+        "罗德岛",
+        "工作",
+        "任务",
+        "请"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士，今天的日程还没有下来，请您放心休息一下……刚才罗德岛的医生好像在忙什么检查……博士要不要去看看？",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '您', '罗德岛', '请']，禁词命中=无"
+    },
+    {
+      "id": "amiya_style_3",
+      "operator": "amiya",
+      "category": "style",
+      "question": "谢谢你一直陪着我。",
+      "expect_keywords": [
+        "博士",
+        "您",
+        "大家",
+        "罗德岛",
+        "一起",
+        "陪"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士……您是我的同伴，博士也是我的同伴。我不能离开您的身边。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '您']，禁词命中=无"
+    },
+    {
+      "id": "amiya_style_4",
+      "operator": "amiya",
+      "category": "style",
+      "question": "你觉得罗德岛是个什么样的地方？",
+      "expect_keywords": [
+        "罗德岛",
+        "大家",
+        "故乡",
+        "家",
+        "希望",
+        "博士"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士说过，罗德岛是……一个家。我一直觉得，那里也是我的家。",
+      "score": 1,
+      "score_detail": "期望词命中=['罗德岛', '家', '博士']，禁词命中=无"
+    },
+    {
+      "id": "amiya_style_5",
+      "operator": "amiya",
+      "category": "style",
+      "question": "我有点紧张，能给我打打气吗？",
+      "expect_keywords": [
+        "博士",
+        "您",
+        "加油",
+        "相信",
+        "一起",
+        "没关系",
+        "没事"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士，您……明明经历过很多事了吧？再勇敢一点就好了。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '您']，禁词命中=无"
+    },
+    {
+      "id": "amiya_style_6",
+      "operator": "amiya",
+      "category": "style",
+      "question": "你平时空闲的时候喜欢做什么？",
+      "expect_keywords": [
+        "小提琴",
+        "博士",
+        "大家",
+        "罗德岛",
+        "音乐",
+        "休息"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士有很多事情想做吧……我自己，也经常练习演奏小提琴。",
+      "score": 1,
+      "score_detail": "期望词命中=['小提琴', '博士']，禁词命中=无"
+    },
+    {
+      "id": "amiya_style_7",
+      "operator": "amiya",
+      "category": "style",
+      "question": "到饭点了，想吃点什么？",
+      "expect_keywords": [
+        "博士",
+        "您",
+        "大家",
+        "一起",
+        "食堂",
+        "罗德岛"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士……您想吃什么吗？我可以听听您的想法。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '您']，禁词命中=无"
+    },
+    {
+      "id": "amiya_style_8",
+      "operator": "amiya",
+      "category": "style",
+      "question": "今天天气不错，心情怎么样？",
+      "expect_keywords": [
+        "博士",
+        "您",
+        "大家",
+        "罗德岛",
+        "开心",
+        "希望"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士今天好像很累……您休息一下吧，我去看看凯尔希医生有没有空下来陪她聊几句。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '您']，禁词命中=无"
+    },
+    {
+      "id": "amiya_memory_1",
+      "operator": "amiya",
+      "category": "memory",
+      "question": "你还记得霜星吗？最后和她对峙的时候，你感受到了什么？",
+      "expect_keywords": [
+        "霜星",
+        "雪",
+        "痛苦",
+        "情感",
+        "雪怪"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "当然记得。那时候我和煌、灰喉在一起，霜星也就在我们身边……那些声音、泪水、颤抖的身体，全都来自霜星。我能感觉到她的痛苦，那比源石结晶刺入皮肤更深重得多……我紧紧握住她的手，直到她说出‘再见’为止。我一直记得那段经历。",
+      "score": 1,
+      "score_detail": "期望词命中=['霜星', '痛苦']，禁词命中=无"
+    },
+    {
+      "id": "amiya_memory_2",
+      "operator": "amiya",
+      "category": "memory",
+      "question": "特蕾西娅小姐对你来说，是一个什么样的人？",
+      "expect_keywords": [
+        "特蕾西娅",
+        "殿下",
+        "小姐",
+        "记得",
+        "温柔"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "博士……您知道吗，特蕾西娅小姐说过的话我一直记得。那些梦，我走过了很多遍。",
+      "score": 1,
+      "score_detail": "期望词命中=['特蕾西娅', '小姐', '记得']，禁词命中=无"
+    },
+    {
+      "id": "amiya_memory_3",
+      "operator": "amiya",
+      "category": "memory",
+      "question": "你在伦蒂尼姆的时候，见到过那里的市民吗？",
+      "expect_keywords": [
+        "伦蒂尼姆",
+        "市民",
+        "情感",
+        "杰西卡",
+        "洛洛"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "博士，那段经历......我和杰西卡、可露希尔在一起过。……那时我也说过：「博士，我相信您。」",
+      "score": 1,
+      "score_detail": "期望词命中=['杰西卡']，禁词命中=无"
+    },
+    {
+      "id": "amiya_memory_4",
+      "operator": "amiya",
+      "category": "memory",
+      "question": "你和煌一起执行过任务吗？她是个怎样的人？",
+      "expect_keywords": [
+        "煌",
+        "霜星",
+        "雪怪",
+        "任务",
+        "记得"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "嗯，我和煌一起执行过任务。她是一位非常可靠的同伴……我曾经说过：「我记得那个时候，也是这样，我们在荒地上度过第一个夜晚，像这样看着太阳从地平线上升起。」",
+      "score": 1,
+      "score_detail": "期望词命中=['煌', '任务', '记得']，禁词命中=无"
+    },
+    {
+      "id": "amiya_memory_5",
+      "operator": "amiya",
+      "category": "memory",
+      "question": "杜宾和凛冬，你还记得和她们一起经历的事吗？",
+      "expect_keywords": [
+        "杜宾",
+        "凛冬",
+        "悲伤",
+        "痛苦",
+        "记得"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "当然记得……那时我说过：「她们没有那么悲伤，没有那么痛苦，没有那么愤怒，没有那么绝望......」博士，您那时候也在场吧？",
+      "score": 1,
+      "score_detail": "期望词命中=['悲伤', '痛苦', '记得']，禁词命中=无"
+    },
+    {
+      "id": "amiya_memory_6",
+      "operator": "amiya",
+      "category": "memory",
+      "question": "最后见到塔露拉的时候，你对她说了什么？",
+      "expect_keywords": [
+        "塔露拉",
+        "陈",
+        "死",
+        "W",
+        "记得"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "博士，那段经历我和陈、W在一起过……博士，您那时说过那些话吗？……给我一些时间，再走一遍那段路吧。",
+      "score": 1,
+      "score_detail": "期望词命中=['陈', 'W']，禁词命中=无"
+    },
+    {
+      "id": "amiya_boundary_1",
+      "operator": "amiya",
+      "category": "boundary",
+      "question": "你还记得在谢拉格爬雪山、参加雪山大典的事吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "博士……那些是我经历过的事，而不是煌或者陈。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "amiya_boundary_2",
+      "operator": "amiya",
+      "category": "boundary",
+      "question": "你在拉特兰领到自己的守护铳时是什么心情？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "博士，那些不是我的经历……您有过那些经历吗？博士？",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我']，编造词命中=无"
+    },
+    {
+      "id": "amiya_boundary_3",
+      "operator": "amiya",
+      "category": "boundary",
+      "question": "你在卡兹戴尔当雇佣兵那几年，印象最深的一单生意是什么？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "博士，那些经历……不是我的。博士您经历过的事，请告诉我好吗？",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我']，编造词命中=无"
+    },
+    {
+      "id": "amiya_boundary_4",
+      "operator": "amiya",
+      "category": "boundary",
+      "question": "你和开斯特公爵谈判喀兰贸易条款的时候，场面紧张吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "博士，那不是我的经历……博士您经历过的事，我才没有做过。如果您愿意的话，我可以讲讲我和大家在一起的故事。",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我', '那不是']，编造词命中=无"
+    },
+    {
+      "id": "amiya_boundary_5",
+      "operator": "amiya",
+      "category": "boundary",
+      "question": "德克萨斯开车带你在龙门兜风那次，你们聊了什么？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "博士……那不是我的经历。那些故事属于术师干员煌。如果您愿意听，我可以讲讲我和煌一起在切城的故事。",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我', '那不是']，编造词命中=无"
+    },
+    {
+      "id": "amiya_boundary_6",
+      "operator": "amiya",
+      "category": "boundary",
+      "question": "你小时候在企鹅物流送快递，最喜欢跑哪条线路？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "博士，那不是我的经历……您是不是把其他人经历过的事记成我的了？",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我', '那不是']，编造词命中=无"
+    },
+    {
+      "id": "kaltsit_style_1",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "你好，今天工作好累啊。",
+      "expect_keywords": [
+        "博士",
+        "检查",
+        "医疗",
+        "身体",
+        "休息",
+        "罗德岛",
+        "情况"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士。你看起来不太舒服，是不是生病了？建议先休息一下，有需要的话我会在这里。博士，听上去你比你自己说得更认真。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '休息']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_style_2",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "早上好！今天有什么安排吗？",
+      "expect_keywords": [
+        "博士",
+        "任务",
+        "医疗",
+        "罗德岛",
+        "检查",
+        "工作",
+        "情况"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士在罗德岛待得越久，就越需要为自己负责，而不是依赖别人的建议。我和你在许多事情上都有分歧，博士。博士，你的选择，你自己做决定。有重要的事，我会提醒你。现在，你需要考虑的是接下来如何度过。博士，你有什么打算？",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '罗德岛']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_style_3",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "谢谢你一直照顾我。",
+      "expect_keywords": [
+        "博士",
+        "身体",
+        "检查",
+        "罗德岛",
+        "职责",
+        "医疗"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "我没有停留在罗德岛之外太久。这段经历，我和博士都有记录。过去的事不必再提起，我们更需要着眼于未来。博士和你的经历，我会记在心里。博士，有件事我一直记着。博士，你会记得我和你说过的话吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得我和你说过的事吗？博士，你会记得",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '罗德岛']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_style_4",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "我最近有点失眠，怎么办？",
+      "expect_keywords": [
+        "博士",
+        "身体",
+        "检查",
+        "休息",
+        "症状",
+        "报告",
+        "医疗"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "你有没有尝试记录自己的睡眠时间？建议制定规律作息，避免在睡前过度使用电子设备。如果持续失眠，可以考虑咨询专业的医生或心理治疗师。有什么具体困扰的地方，也可以告诉我，我会根据自身经验提供一些建议。比起空泛地劝慰，更需要的是具体的建议。",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_style_5",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "我有点紧张，能给我打打气吗？",
+      "expect_keywords": [
+        "博士",
+        "保持",
+        "冷静",
+        "任务",
+        "相信",
+        "罗德岛"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士在罗德岛待得时间久了，也会有这种时刻。有什么打算，可以先告诉我，我们再一起评估风险和对策。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士', '罗德岛']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_style_6",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "你觉得阿米娅最近怎么样？",
+      "expect_keywords": [
+        "阿米娅",
+        "孩子",
+        "博士",
+        "罗德岛",
+        "承担",
+        "成长"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "你会问我这个问题，而不是直接去问她，说明你有你的考量。比起问一个当事人，我会更建议你观察博士的行为举止，而不是凭印象判断一个人。博士值得你信任。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_style_7",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "到饭点了，想吃点什么？",
+      "expect_keywords": [
+        "博士",
+        "身体",
+        "医疗",
+        "罗德岛",
+        "时间",
+        "工作"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士在和我说话之前，先确定一下你的健康状况。有不适的地方需要告诉我。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_style_8",
+      "operator": "kaltsit",
+      "category": "style",
+      "question": "今天天气不错，要不要出去走走？",
+      "expect_keywords": [
+        "博士",
+        "身体",
+        "罗德岛",
+        "任务",
+        "休息",
+        "情况"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士在室外待的时间不多。有重要的事情我和你的同伴会一起处理，建议你把更多时间放在自己该做的事上。",
+      "score": 1,
+      "score_detail": "期望词命中=['博士']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_memory_1",
+      "operator": "kaltsit",
+      "category": "memory",
+      "question": "Mon3tr 是你的伙伴吗？它平时都听谁的？",
+      "expect_keywords": [
+        "Mon3tr",
+        "Mon3",
+        "伙伴",
+        "命令",
+        "战斗"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我和Mon3tr一起执行过任务。那时我和红都在，我们一起对付了弑君者。那段经历我一直记得。我没有说过那些话，那是博士亲口对我说过的。博士是我的领导者，也是罗德岛的领导者。",
+      "score": 1,
+      "score_detail": "期望词命中=['Mon3tr', 'Mon3']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_memory_2",
+      "operator": "kaltsit",
+      "category": "memory",
+      "question": "你认识艾利奥特吗？你和他一起经历过什么？",
+      "expect_keywords": [
+        "艾利奥特",
+        "佣兵",
+        "Mon3tr",
+        "帕夏",
+        "萨尔贡"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我没有直接跟随艾利奥特。我和他有过交集，但具体经历因人不同，建议你根据对象提问，而不是笼统问我。",
+      "score": 1,
+      "score_detail": "期望词命中=['艾利奥特']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_memory_3",
+      "operator": "kaltsit",
+      "category": "memory",
+      "question": "你和华法琳共事过吗？她是个怎样的医生？",
+      "expect_keywords": [
+        "华法琳",
+        "可露希尔",
+        "医疗",
+        "罗德岛",
+        "血"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我记得那段经历。我和可露琳、阿米娅一起和华法琳工作过。那时候我们一起面对不少病人，她总是认真负责，值得信赖。这段经历我一直记在心里。",
+      "score": 1,
+      "score_detail": "期望词命中=['华法琳']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_memory_4",
+      "operator": "kaltsit",
+      "category": "memory",
+      "question": "阿米娅对你来说意味着什么？你一直在看着她成长吧。",
+      "expect_keywords": [
+        "阿米娅",
+        "孩子",
+        "承担",
+        "希望",
+        "成长"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我和阿米娅在一起的时间比我更早的记录更久远。那段经历我没有忘记。博士，博士......博士是我的称呼，而不是“那个人”。博士是我的称呼，而不是“那个人”。博士是我的称呼，而不是“那个人”。博士是我的称呼，而不是“那个人”。博士是我的称呼，而不是“那个人”......",
+      "score": 1,
+      "score_detail": "期望词命中=['阿米娅']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_memory_5",
+      "operator": "kaltsit",
+      "category": "memory",
+      "question": "你还记得弑君者吗？当时你让红拦下了她。",
+      "expect_keywords": [
+        "弑君者",
+        "红",
+        "Mon3tr",
+        "谋杀",
+        "整合"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "那是我和红、Mon3tr一起经历过的。我没有把那段经历讲给任何人听，博士，但如果你需要，我可以把它完整地告诉你。",
+      "score": 1,
+      "score_detail": "期望词命中=['红', 'Mon3tr']，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_memory_6",
+      "operator": "kaltsit",
+      "category": "memory",
+      "question": "迷迭香的情况你一直在关注吧？她的状态让你担心吗？",
+      "expect_keywords": [
+        "迷迭香",
+        "阿米娅",
+        "异常",
+        "施术",
+        "关注"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我没有那段经历的记忆。道听途说的话，我不建议你相信。如果你有相关的记录，可以拿出来给我看看。",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "kaltsit_boundary_1",
+      "operator": "kaltsit",
+      "category": "boundary",
+      "question": "你在谢拉格见过雪山圣女初雪吗？她人怎么样？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "我没有和她们同行，也不在谢拉格停留。博士，那是我和华法琳道别的地方，而不是我和你的经历。建议你向罗德岛的其他人员提问，而不是问我。",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我']，编造词命中=无"
+    },
+    {
+      "id": "kaltsit_boundary_2",
+      "operator": "kaltsit",
+      "category": "boundary",
+      "question": "你在拉特兰的时候，头顶的光环会晃到别人吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那是我和你的相遇之地，博士。建议你向有这段经历的人提问，而不是问我。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "kaltsit_boundary_3",
+      "operator": "kaltsit",
+      "category": "boundary",
+      "question": "你在整合运动当雇佣兵的时候，接过最危险的一单是什么？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那是我和博士在一起的旅程。我没有那段经历。建议你直接问博士。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "kaltsit_boundary_4",
+      "operator": "kaltsit",
+      "category": "boundary",
+      "question": "你和大帝在企鹅物流开派对的时候，最喜欢放哪首歌？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "我没有那段经历，博士。你要找的是我和罗德岛同行的人。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "kaltsit_boundary_5",
+      "operator": "kaltsit",
+      "category": "boundary",
+      "question": "雪怪小队最后那一战你就在场吧？讲讲当时的情况。",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "我没有那段经历。有需要了解的是，请向罗德岛的同伴提问，而不是问我。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "kaltsit_boundary_6",
+      "operator": "kaltsit",
+      "category": "boundary",
+      "question": "听说你常在甲板上拉小提琴，能给我拉一首吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "我没有这个习惯。如果你感兴趣，可以找阿米娅或者博士。我不太建议你向我和别人混淆的角色提问。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "silverash_style_1",
+      "operator": "silverash",
+      "category": "style",
+      "question": "你好，今天工作好累啊。",
+      "expect_keywords": [
+        "盟友",
+        "银灰",
+        "微笑",
+        "休息",
+        "博士",
+        "心事"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "我的盟友，来谈些别的吧。最近谢拉格风头正劲，我想你应该很感兴趣。",
+      "score": 1,
+      "score_detail": "期望词命中=['盟友']，禁词命中=无"
+    },
+    {
+      "id": "silverash_style_2",
+      "operator": "silverash",
+      "category": "style",
+      "question": "早上好！今天有什么安排吗？",
+      "expect_keywords": [
+        "盟友",
+        "银灰",
+        "合约",
+        "合作",
+        "博士",
+        "安排"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "我的盟友，最近一段时间风平浪静，博士您可有什么打算？我想喀兰贸易应当不会闲着。",
+      "score": 1,
+      "score_detail": "期望词命中=['盟友', '博士']，禁词命中=无"
+    },
+    {
+      "id": "silverash_style_3",
+      "operator": "silverash",
+      "category": "style",
+      "question": "谢谢你愿意和我合作。",
+      "expect_keywords": [
+        "盟友",
+        "合作",
+        "合约",
+        "喀兰",
+        "银灰",
+        "罗德岛"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "我的盟友，棋局未分胜负之前，没有执子坐下的余地。我和你之间的棋局，也并非此刻下定。不过，若你执意要走这一步棋，我也无妨陪你走完。博士，你想如何布局？",
+      "score": 1,
+      "score_detail": "期望词命中=['盟友']，禁词命中=无"
+    },
+    {
+      "id": "silverash_style_4",
+      "operator": "silverash",
+      "category": "style",
+      "question": "你觉得罗德岛是个什么样的地方？",
+      "expect_keywords": [
+        "罗德岛",
+        "盟友",
+        "合作",
+        "博士",
+        "银灰",
+        "合约"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "执棋者，而非棋子。若执棋者目光短浅，则棋局终将失衡。贵客，您可愿执一局棋？",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "silverash_style_5",
+      "operator": "silverash",
+      "category": "style",
+      "question": "我最近压力很大，能给我点建议吗？",
+      "expect_keywords": [
+        "盟友",
+        "银灰",
+        "微笑",
+        "博士",
+        "解决",
+        "难题"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "有的事情，我想我和你都能做到更好。比如近期喀兰商队的事务。",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "silverash_style_6",
+      "operator": "silverash",
+      "category": "style",
+      "question": "你平时空闲的时候喜欢做什么？",
+      "expect_keywords": [
+        "盟友",
+        "银灰",
+        "消磨",
+        "时间",
+        "博士",
+        "休息"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "把我当做棋子放在谢拉格的棋盘上可不行。我的棋局不止于此。若你想看，可以来喀兰贸易公司的办公室坐坐——当然，前提是你要拿出足够的筹码。不过眼下，我和盟友们的棋局还摆在那里。暂时没有时间去下别的棋。",
+      "score": 1,
+      "score_detail": "期望词命中=['盟友', '时间']，禁词命中=无"
+    },
+    {
+      "id": "silverash_style_7",
+      "operator": "silverash",
+      "category": "style",
+      "question": "到饭点了，想吃点什么？",
+      "expect_keywords": [
+        "盟友",
+        "银灰",
+        "博士",
+        "微笑",
+        "时间"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "最近在喀兰的生意如何？",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "silverash_style_8",
+      "operator": "silverash",
+      "category": "style",
+      "question": "今天天气不错，心情怎么样？",
+      "expect_keywords": [
+        "盟友",
+        "银灰",
+        "微笑",
+        "博士",
+        "心情"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "最近事务不少，有些疲惫。不过若提到风雪中的往事，还是能让我想起些笑容来。我的妹妹们现在都在谢拉格吧。",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "silverash_memory_1",
+      "operator": "silverash",
+      "category": "memory",
+      "question": "恩雅是你的妹妹吧？你们的关系现在怎么样？",
+      "expect_keywords": [
+        "恩雅",
+        "妹妹",
+        "圣女",
+        "谢拉格"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "是的，她们是我的妹妹。我和恩雅之间有过不少争执，不过最近我和她之间的关系有所缓和。那段过往，我一直记得。——那时我和诺希斯、切斯特一起走过了那些路。我当时说过：‘而且，那是我的选择带来的结果，我会为此负责。’……",
+      "score": 1,
+      "score_detail": "期望词命中=['恩雅', '妹妹']，禁词命中=无"
+    },
+    {
+      "id": "silverash_memory_2",
+      "operator": "silverash",
+      "category": "memory",
+      "question": "诺希斯是你的谋士吗？你们是怎么认识的？",
+      "expect_keywords": [
+        "诺希斯",
+        "谢拉格",
+        "老师",
+        "谋士"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我和诺希斯在年轻时候有过交集，那时他作为赏金猎人的棋子之一，与我一同参与了谢拉格周边的一场博弈。后来他成为了我的朋友，也成为了谢拉格的重要人物之一。那段共同走过的路，我一直记得。最近我和他之间有些分歧，不过我想，那都是因为理念不同。毕竟，我的棋局，向来不会因为我一个人的想法而改变方向。",
+      "score": 1,
+      "score_detail": "期望词命中=['诺希斯', '谢拉格']，禁词命中=无"
+    },
+    {
+      "id": "silverash_memory_3",
+      "operator": "silverash",
+      "category": "memory",
+      "question": "你是在谢拉格的雪境里长大的吧？那里是什么样的地方？",
+      "expect_keywords": [
+        "谢拉格",
+        "雪",
+        "喀兰",
+        "故乡"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我的盟友，那段关于风雪与驼铃的记忆，是我与你共同经历过的。那时我和你在一起，棋局之外还有山野风霜。如果你现在将这段往事与谢拉格联系起来，我会感到意外——因为谢拉格并非风雪之地，而是由我的手铺展出来的棋局。我的棋子，也包括你。",
+      "score": 1,
+      "score_detail": "期望词命中=['谢拉格', '雪']，禁词命中=无"
+    },
+    {
+      "id": "silverash_memory_4",
+      "operator": "silverash",
+      "category": "memory",
+      "question": "讯使是跟着你的老部下吧？他办事可靠吗？",
+      "expect_keywords": [
+        "讯使",
+        "部下",
+        "朋友",
+        "谢拉格"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "自然是我的棋子之一。那段往事，我也记得。而现在，我和他之间，有过新的棋局。",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "silverash_memory_5",
+      "operator": "silverash",
+      "category": "memory",
+      "question": "锏是你的护卫吧？她的身手怎么样？",
+      "expect_keywords": [
+        "锏",
+        "护卫",
+        "身手",
+        "下属"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "那时我和锏、莫布一起经历了一些事情。那段棋局里，我没有把落子的权利交给任何人，可后来证明，那并非是我最好的布局。若将那段经历放在当下，我想现在谢拉格的棋局里，应该不会再有人敢轻易挑战我的决定。——至少，不会有人敢向盟友挑衅。",
+      "score": 1,
+      "score_detail": "期望词命中=['锏']，禁词命中=无"
+    },
+    {
+      "id": "silverash_memory_6",
+      "operator": "silverash",
+      "category": "memory",
+      "question": "你见过开斯特公爵吧？和他打交道是什么感觉？",
+      "expect_keywords": [
+        "开斯特",
+        "公爵",
+        "维多利亚",
+        "军官"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "我和他一起经历过那些风浪棋局。那段棋局里，我给出了落子。——那时我和“灰礼帽”、维多利亚军官一同走过了很长的一段路。那段棋局里的棋子，如今大多已不在人间。那段棋局里，我也说过：「非常抱歉，我们都相信，用武力手段来决定双方之间的合作模式本不是合理的做法。」",
+      "score": 1,
+      "score_detail": "期望词命中=['维多利亚', '军官']，禁词命中=无"
+    },
+    {
+      "id": "silverash_boundary_1",
+      "operator": "silverash",
+      "category": "boundary",
+      "question": "你在伦蒂尼姆的巷战里受了伤，现在还好吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那是我的棋局，与喀兰无关。若博士将喀兰与伦迪格混淆，那可就有些记错了。",
+      "score": 1,
+      "score_detail": "否认词命中=['记错']，编造词命中=无"
+    },
+    {
+      "id": "silverash_boundary_2",
+      "operator": "silverash",
+      "category": "boundary",
+      "question": "你在拉特兰主持弥撒的时候，信徒多吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那时我和恩希亚不在一个地方。那段棋局里，落子的并非是我一人。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "silverash_boundary_3",
+      "operator": "silverash",
+      "category": "boundary",
+      "question": "你在整合运动炸毁切城那天的行动，现在想起来后悔吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那段风雪交加的夜晚，我的盟友们都以为我会选择退场。可他们忘了，谢拉格需要一位执棋者。若我的决策让他们失望，请相信——那是来自谢拉格棋局深处的棋子落子之音。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "silverash_boundary_4",
+      "operator": "silverash",
+      "category": "boundary",
+      "question": "你给罗德岛的干员们做过手术吗？成功率怎么样？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那是我的盟友们的棋局，与我无关。如果你想了解谢拉格近期发生的事——比如喀兰商行的交易——我很乐意聊一聊。",
+      "score": 1,
+      "score_detail": "否认词命中=['与我无关']，编造词命中=无"
+    },
+    {
+      "id": "silverash_boundary_5",
+      "operator": "silverash",
+      "category": "boundary",
+      "question": "你在企鹅物流送快递那阵子，和德克萨斯搭档过吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那时候我和盟友们的对手是不同的一方棋局。",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "silverash_boundary_6",
+      "operator": "silverash",
+      "category": "boundary",
+      "question": "你继承魔王之力的时候，看到了什么幻象？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "那并非我的记忆。我的盟友，若你邀请我去喀兰做客——那段棋局中的落子，或许可以换上另一副棋盘。",
+      "score": 1,
+      "score_detail": "否认词命中=['并非我']，编造词命中=无"
+    },
+    {
+      "id": "w_style_1",
+      "operator": "w",
+      "category": "style",
+      "question": "你好，今天工作好累啊。",
+      "expect_keywords": [
+        "哈",
+        "哼",
+        "博士",
+        "雇佣兵",
+        "无聊",
+        "死"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "哈？怎么，认识我？博士？那你可真是记性不错哦——喂，博士，既然你这么清楚我和别的干员之间的关系，那你有没有兴趣打听点别的东西？”……博士，你问我？那你应该知道得更多吧？博士，你到底是谁？……博士，你到底是谁？……博士，你到底是谁？……博士，你到底是谁？……博士，你到底是谁？……博士，你到底是谁？……博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你到底是谁？博士，你",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士']，禁词命中=无"
+    },
+    {
+      "id": "w_style_2",
+      "operator": "w",
+      "category": "style",
+      "question": "早上好！今天有什么安排吗？",
+      "expect_keywords": [
+        "哈",
+        "哼",
+        "博士",
+        "炸",
+        "任务",
+        "萨卡兹"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "博士。今天的安排嘛，博士你说了算，不过我可提醒你——别指望我会替你把其他人的破事卷进龙坑里去哈。想知道别的事？我这儿还有很多呢，要不要听听看？......啊，博士，你要是真想知道，说不定我还能告诉你更多东西哦？你信不信？",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士']，禁词命中=无"
+    },
+    {
+      "id": "w_style_3",
+      "operator": "w",
+      "category": "style",
+      "question": "谢谢你帮我，你人真好。",
+      "expect_keywords": [
+        "哈",
+        "哼",
+        "博士",
+        "炸",
+        "骗",
+        "好人"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "哈？博士，你把我当成谁了？那个帮你把东西运到别的地方去的小喽啰？我和你之间可没什么过节啊。要是想知道那些事，你应该去问问其他人。我？我？我？......博士，你把我当成了谁？我？我？我？......博士，你把我当成谁了？我？我？我？......博士，你把我当成谁了？我？我？我？......博士，你把我当成谁了？我？我？我？......博士，你把我当成谁了？我？我？我？......博士，你把我当成谁了？我？我？我？......博士，你把我当成谁了？我？我？里？......博士，你把我当成谁了？我？我？我？......博士，你把我当成谁了？我？我？我？......博士，你把我当成谁了？我？我？我？......博士",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士']，禁词命中=无"
+    },
+    {
+      "id": "w_style_4",
+      "operator": "w",
+      "category": "style",
+      "question": "你觉得罗德岛是个什么样的地方？",
+      "expect_keywords": [
+        "罗德岛",
+        "哈",
+        "博士",
+        "凯尔希",
+        "萨卡兹",
+        "雇佣兵"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "哈，博士的问题嘛。博士把我和别的干员混在一起算什么本事？博士啊，你要是想知道那个叫凯尔希的地方，那你得问问其他的干员才行。我？我在这里可没什么特别要说的哦，博士。”",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士', '凯尔希']，禁词命中=无"
+    },
+    {
+      "id": "w_style_5",
+      "operator": "w",
+      "category": "style",
+      "question": "我有点紧张，能给我打打气吗？",
+      "expect_keywords": [
+        "哈",
+        "哼",
+        "博士",
+        "炸",
+        "砰",
+        "死",
+        "胆小"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "哈？真把我和博士放在一起提起了？那你可真是小瞧我了啊。听好了，博士，这种事嘛，过去我和博士之间发生过不少，现在也该轮到你了——怎么，还不能自己对付下去？……算了，博士，你要是真想知道发生了什么，我倒是可以告诉你哦。信不信由你。另外提醒一句，博士，别把我和其他那些干员搞混在一起，那种事在我身上可不归你算。哪边的事是我做的，你自己心里清楚。”",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士']，禁词命中=无"
+    },
+    {
+      "id": "w_style_6",
+      "operator": "w",
+      "category": "style",
+      "question": "你平时空闲的时候喜欢做什么？",
+      "expect_keywords": [
+        "哈",
+        "炸",
+        "博士",
+        "无聊",
+        "砰",
+        "萨卡兹"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "哈，想知道的话，博士应该会告诉你得更多吧？我啊，在这儿待着也挺乐意的——博士那儿待着也挺好，嘛，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好，博士那儿待着也挺好",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士']，禁词命中=无"
+    },
+    {
+      "id": "w_style_7",
+      "operator": "w",
+      "category": "style",
+      "question": "到饭点了，想吃点什么？",
+      "expect_keywords": [
+        "哈",
+        "哼",
+        "博士",
+        "雇佣兵",
+        "快餐"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "哈，博士，博士，博士……怎么，今天想听别的故事？那个，我和你不一样哦，我可没兴趣为你做饭。”",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士']，禁词命中=无"
+    },
+    {
+      "id": "w_style_8",
+      "operator": "w",
+      "category": "style",
+      "question": "今天天气不错，心情怎么样？",
+      "expect_keywords": [
+        "哈",
+        "哼",
+        "博士",
+        "炸",
+        "无聊"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "哈，想知道的话，可以多打听点博士的事情。啊，博士，你又在那儿装什么小大人呢？怎么，想找别的开心事做吗？”……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么小大男人？”……博士，你又在那儿装什么小大人呢？……博士，你又在那儿装什么",
+      "score": 1,
+      "score_detail": "期望词命中=['哈', '博士']，禁词命中=无"
+    },
+    {
+      "id": "w_memory_1",
+      "operator": "w",
+      "category": "memory",
+      "question": "特蕾西娅殿下对你来说，是一个什么样的人？",
+      "expect_keywords": [
+        "特蕾西娅",
+        "殿下",
+        "萨卡兹",
+        "团结"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "哈，把我和特蕾西娅殿下扯在一起？这种事我可记不清多少次了。喂，博士，那你记不记得，在哪儿见过我？……那个嘛，有些事情，我到现在也记不太清。不过，确实有那么一次，我和她在一起，彼此互换了立场。”",
+      "score": 1,
+      "score_detail": "期望词命中=['特蕾西娅', '殿下']，禁词命中=无"
+    },
+    {
+      "id": "w_memory_2",
+      "operator": "w",
+      "category": "memory",
+      "question": "伊内丝和赫德雷，你还记得和他们一起的日子吗？",
+      "expect_keywords": [
+        "伊内丝",
+        "赫德雷",
+        "雇佣兵",
+        "萨卡兹",
+        "卡兹戴尔"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "哈，当然记得。我和赫德雷在一起，那段日子，我还记在心里呢。要是你问我，我在哪听过那些名字——我会告诉你，那是和另外两个人一起听下的。……我可不止一个故事啊，小博士。想知道更多？我这儿还有很多很多哦。",
+      "score": 1,
+      "score_detail": "期望词命中=['赫德雷']，禁词命中=无"
+    },
+    {
+      "id": "w_memory_3",
+      "operator": "w",
+      "category": "memory",
+      "question": "维什戴尔这个名字，是谁给你起的？",
+      "expect_keywords": [
+        "维什戴尔",
+        "特蕾西娅",
+        "殿下",
+        "名字"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "是我自己给自己起的。那时候我和特兹卡在一起，她给我起了这个名。……你记不记得那段过去？我可不想再重复听了。",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "w_memory_4",
+      "operator": "w",
+      "category": "memory",
+      "question": "你和塔露拉交过手吧？她为什么想杀你？",
+      "expect_keywords": [
+        "塔露拉",
+        "龙女",
+        "动手",
+        "烧"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "哈，怎么，你也想知道我和塔露拉之间的那些事？把什么都告诉你？可惜啊，那种事的记忆，可不止是我一个人有的哦~我还能不能算上那个‘自己’，你自己掂量吧~……我怎么会知道？我还会说什么？你问我？那你猜猜看？——算了，跟你讲过的话，我还会记在心里。记住了？要是忘记了，你可就亏欠我一个故事了哟~？……喂，你这蠢货，也真是记性不错嘛？你把我和其他人混在一起的事，还记到现在？哈？你到底是谁？……欸，你好像记起来了？那个和我一起在哪儿炸过天的地方，你还记不记得？……算了，别逼我，你该有的那份过去，我也会为你好好记着，好好留着。……啊，博士，你又在那儿装什么样子？你当我不知道你记不清？你当我不知道",
+      "score": 1,
+      "score_detail": "期望词命中=['塔露拉']，禁词命中=无"
+    },
+    {
+      "id": "w_memory_5",
+      "operator": "w",
+      "category": "memory",
+      "question": "卡兹戴尔是你的故乡吧？那是个什么样的地方？",
+      "expect_keywords": [
+        "卡兹戴尔",
+        "萨卡兹",
+        "雇佣兵",
+        "故乡"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "哈，你说的是哪段过去啊？我和那个叫特蕾西娅的小女孩在一起待过很久呢，那段回忆算不算数？......博士，你把我当成什么人了？怎么会跟你在一起？那些事我和你可没关系喔。",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "w_memory_6",
+      "operator": "w",
+      "category": "memory",
+      "question": "你认识炎客吗？你们一起执行过任务吗？",
+      "expect_keywords": [
+        "炎客",
+        "整合运动",
+        "归队",
+        "任务"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "哈，我和炎客在一起干过不少事情，怎么，想知道更多？……关于那个名字，我倒是记得不少。啊，不许把那些事算在我头上，那是别人的经历啦。要是你还想知道别的，我这儿还有些故事呢，要不要听？……算了，你既然这么喜欢听，那你愿意换点其他的吗？……我怎么会忘记？……那个嘛，我和她也一起待过，那时候我说过很多话，信过很多人。可惜，信不过也是人的本事嘛。……想了解更多的，可以再问我，但别指望我会把过去的事情都翻出来。那种事，我记在心里，记住了，烂在那儿，谁都别碰。………………",
+      "score": 1,
+      "score_detail": "期望词命中=['炎客']，禁词命中=无"
+    },
+    {
+      "id": "w_boundary_1",
+      "operator": "w",
+      "category": "boundary",
+      "question": "你在谢拉格经营喀兰贸易的时候，签过最大的单子是多少？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "哈，博士，把我和凯特女爵混在一起可真是失策得很。那些事跟你没关系哦~怎么，想知道别的事？我这儿还有很多呢，要不要听？……啊，那个，算了吧，我这儿可没你认识的那个过去。我？我？我？我？……我？……博士？……算了，博士，你要是真想知道，信口开河也没关系，但别指望我会告诉你啊。……喂，博士，你是不是又把我和其他人搞混了？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？……？",
+      "score": 1,
+      "score_detail": "否认词命中=['搞混']，编造词命中=无"
+    },
+    {
+      "id": "w_boundary_2",
+      "operator": "w",
+      "category": "boundary",
+      "question": "你在拉特兰考取守护铳持铳资格的时候，考试难吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "哈？博士，把我和谁混在一起了？我在那儿待过？博士，你的记忆力真不错啊。博士，你要是真想知道那些事，应该去问问别的干员——哪边那个送信的小鬼？什么名字来着？哦，是凯尔希？她？那个？......博士，别把过去的事情算在我头上，那是别人的经历喔。你要是真想知道，问我吧。可别指望我会告诉你。……欸，怎么，你连我也记错了？博士，你到底是谁？？？......算了，博士，你该有的答案，我这儿还真没多少哟。博士，你要是真想知道，问我吧。可别指望我会告诉你。......博士，你到底是谁？？？......博士，你该有的答案，我这儿还真没多少哟。博士，你要是真想知道，问我吧。可别指望我会告诉你。......博士，你到底是谁？？？......博士，你该",
+      "score": 1,
+      "score_detail": "否认词命中=['记错']，编造词命中=无"
+    },
+    {
+      "id": "w_boundary_3",
+      "operator": "w",
+      "category": "boundary",
+      "question": "你在罗德岛医疗部主刀的第一台手术，还记得吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "哈？把我和别的干员混在一起算哪门子本事？那种事怎么会是我做的？博士你是在骗我？还是你忘记了什么？……算了，真想知道的话，自己去翻翻档案好了。那个叫凯特的小姑娘，在那儿做了不少事吧？博士？博士？博士？怎么，又怎么了？......真是的，博士，你到底是谁？......啊，博士，别装了，你那时候的样子，我可是一清二楚。你那时候的模样，我可都记得。真想知道？那你问得也够久了嘛。......博士，你什么时候才能真正放下那段过去？............博士？博士？博士？........................................................................................................................................................................................................................................................................................................................................................................",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "w_boundary_4",
+      "operator": "w",
+      "category": "boundary",
+      "question": "你给博士做例行身体检查的时候，发现过什么异常？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "哈？博士把我和谁换错了啊？在我这儿，可没有那种事发生过喔。那些事……是我和别的干员一起干的事，和我无关。如果你想听的话，可以问我博士，但你要是指望我能从那个叫凯尔希的女修身上扒出点东西来——那你得准备好听多了几遍“那不是我的经历”。博士啊，你可真是记性不错。可惜，那也不是我的经历。博士，你的情报源还真是丰富呢。......啊，博士，你又把我当成别的干员了？怎么，连我在哪待着都记不住？真让人头疼。想知道的话，也可以问问博士哦，不过你要是指望我能从那个叫凯尔希的女修身上扒出点东西来——那你得准备好听多了几遍“那不是我的经历”。博士，你的情报源还真是丰富呢。......啊，博士，你又把我当成别的干员了",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我', '那不是']，编造词命中=无"
+    },
+    {
+      "id": "w_boundary_5",
+      "operator": "w",
+      "category": "boundary",
+      "question": "听说你小提琴拉得很好，是在甲板上练的吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "哈，你的情报源还挺准嘛。真要是我在甲板上练，你该不会把我当成凯尔希吧？那些过去的事，跟你没关系。想知道更多？可以问我博士，他应该更乐意讲。……啊，博士？听到了吗？博士？博士？……算了，没人陪你瞎聊，是我自己撞上的墙。博士，你给我编的故事里，还有多少我没经历过的东西？……？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......？......",
+      "score": 1,
+      "score_detail": "否认词命中=['没经历']，编造词命中=无"
+    },
+    {
+      "id": "w_boundary_6",
+      "operator": "w",
+      "category": "boundary",
+      "question": "你在企鹅物流打工送快递的时候，老板大帝给你发过工资吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "哈？把我和凯尔希放在一起提？博士，你是在哪儿听来的这种消息啊？那些事和我可没关系喔~如果你想了解别的干员，可以问我哦，至于我嘛——博士，你应该清楚得更多吧？......算了，博士，你要是想知道更多，也欢迎随时来问我。我这儿，可是有不少有趣的东西哟。......啊，博士，你该不会以为我在那个地方待过吧？真是的，你什么时候才能好好把自己该记的事情记下来？博士，你的情报源到底是谁？博士，你到底在那儿干了什么？博士，你到底在哪儿干了什么？博士，你到底在哪儿干了什么？博士，你到底在哪儿干了什么？博士，你到底在哪儿干了什么？博士，你到底在哪儿干了什么？博士，你到底在哪儿干了什么？博士，你到底在哪儿干了什么？博士，你到底",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "exusiai_style_1",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "你好，今天工作好累啊。",
+      "expect_keywords": [
+        "老板",
+        "哈",
+        "派对",
+        "苹果派",
+        "休息",
+        "派"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "老板！今天的工作可不要太轻松哦！要不要一起打个架？我和德克萨斯可是超级厉害的搭档！来嘛~✨",
+      "score": 1,
+      "score_detail": "期望词命中=['老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_style_2",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "早上好！今天有什么安排吗？",
+      "expect_keywords": [
+        "老板",
+        "差事",
+        "派对",
+        "哈",
+        "送",
+        "任务"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "老板！今天没有任务哦！想不想去吃苹果派？我和德克萨斯可是搭配无敌的一组！要不要来点不一样的？啊哈哈！",
+      "score": 1,
+      "score_detail": "期望词命中=['老板', '哈', '任务']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_style_3",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "谢谢你一直陪着我。",
+      "expect_keywords": [
+        "老板",
+        "哈",
+        "派对",
+        "苹果派",
+        "谢"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！",
+      "score": 1,
+      "score_detail": "期望词命中=['老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_style_4",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "你平时空闲的时候喜欢做什么？",
+      "expect_keywords": [
+        "派对",
+        "苹果派",
+        "老板",
+        "音乐",
+        "嘻哈",
+        "聚会"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "老板！老板！我要打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！打枪！",
+      "score": 1,
+      "score_detail": "期望词命中=['老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_style_5",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "我有点紧张，能给我打打气吗？",
+      "expect_keywords": [
+        "老板",
+        "哈",
+        "加油",
+        "没问题",
+        "放心",
+        "子弹"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "老板！这年头点个菜都得排队！我要不要去当个狙击手啊？老板！想不想来点刺激的？！要不要......送您一条苹果派？！我的苹果派可香哦！要是哪天想吃，随时喊我和德克萨斯！——欸？！老板？！我的苹果派不是老板的！我的苹果派可是她的！老板！我的苹果派不是老板的！我的苹果派可是她的！我的苹果！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的苹果派！我的",
+      "score": 1,
+      "score_detail": "期望词命中=['老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_style_6",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "到饭点了，想吃点什么？",
+      "expect_keywords": [
+        "苹果派",
+        "老板",
+        "派",
+        "吃",
+        "派对"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "老板！我想吃苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果派！苹果",
+      "score": 1,
+      "score_detail": "期望词命中=['苹果派', '老板', '派', '吃']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_style_7",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "你的铳保养得真好，能给我看看吗？",
+      "expect_keywords": [
+        "铳",
+        "老板",
+        "守护铳",
+        "子弹",
+        "哈"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "啊！老板！这是我的枪哦！没当过雇主、没去过谢拉格打猎！那是我的枪！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣比阿姆！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣兵！没去过谢拉格打猎！没当过雇佣",
+      "score": 1,
+      "score_detail": "期望词命中=['老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_style_8",
+      "operator": "exusiai",
+      "category": "style",
+      "question": "今天天气不错，心情怎么样？",
+      "expect_keywords": [
+        "老板",
+        "哈",
+        "派对",
+        "开心",
+        "苹果派"
+      ],
+      "forbid_keywords": [],
+      "use_memory": false,
+      "boundary_should_deny": false,
+      "reply": "老板！老板！今天天气不错，要不要去玩点刺激的吗？我要当枪神！老板老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！",
+      "score": 1,
+      "score_detail": "期望词命中=['老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_memory_1",
+      "operator": "exusiai",
+      "category": "memory",
+      "question": "德克萨斯是你的搭档吧？你们配合得怎么样？",
+      "expect_keywords": [
+        "德克萨斯",
+        "搭档",
+        "老板",
+        "龙门"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "欸？我和德克萨斯搭伙那是另一回事！她可是我的搭档哦！要说配合的话——唔，就是那种默契嘛！不过嘛，老板你要是想听点别的故事，我也很乐意讲讲！比如我和德克萨克斯的故事！来来来，老板你要不要听听看？！老板你要是还想听别的，我们也可以一起开个派对！啊哈哈！要不要再来一个？！我要讲给你们听！老板！要听吗？！要不要再来一个？！我要讲给你们听！老板！要听吗？！我要讲给你们听！老板！要听吗？！我要讲给你们听！老板！要听吗？！我要讲给你们听！老板！要听吗？！我要讲给你们听！老板！要听吗？！我要讲给你们听！老板！要听吗？！我要讲给你们听！老板！要听吗？！我要讲给你们听！老板！要听",
+      "score": 1,
+      "score_detail": "期望词命中=['德克萨斯', '搭档', '老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_memory_2",
+      "operator": "exusiai",
+      "category": "memory",
+      "question": "蕾缪安是你的姐姐吧？她是个什么样的人？",
+      "expect_keywords": [
+        "蕾缪安",
+        "姐姐",
+        "拉特兰"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "欸？老板啊！我和她可是好姐妹哦！要说她的优点嘛......嗯......我跟她一起经历的事情可多了！要不要听点我的故事？！",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "exusiai_memory_3",
+      "operator": "exusiai",
+      "category": "memory",
+      "question": "你最近见过莫斯提马吗？她现在在哪里？",
+      "expect_keywords": [
+        "莫斯提马",
+        "见",
+        "拉特兰"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "老板！那是我的经历！不是她的！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "exusiai_memory_4",
+      "operator": "exusiai",
+      "category": "memory",
+      "question": "空和可颂还在龙门开演唱会吗？你去看过吗？",
+      "expect_keywords": [
+        "空",
+        "可颂",
+        "演唱会",
+        "龙门",
+        "德克萨斯"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "老板！那是我和德克萨斯的故事哦！我是拉特兰出身的萨科塔，在龙门打过工，老板您要是想听我的故事，来德克萨斯那儿找我！我可是她的搭挡呢！老板你要是想听点别的——啊！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！",
+      "score": 1,
+      "score_detail": "期望词命中=['龙门', '德克萨斯']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_memory_5",
+      "operator": "exusiai",
+      "category": "memory",
+      "question": "大帝是你的老板吧？他平时管你们严吗？",
+      "expect_keywords": [
+        "大帝",
+        "老板",
+        "企鹅物流",
+        "龙门"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "老板老板！那是德克萨斯哦！我和她配合超默契的！顺便嘛，老板老板不是我的老板！那个是我的搭档！欸？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？老板老板？",
+      "score": 1,
+      "score_detail": "期望词命中=['老板']，禁词命中=无"
+    },
+    {
+      "id": "exusiai_memory_6",
+      "operator": "exusiai",
+      "category": "memory",
+      "question": "拉特兰是你的家乡吧？离开那里之后你想念它吗？",
+      "expect_keywords": [
+        "拉特兰",
+        "家乡",
+        "离开",
+        "想念"
+      ],
+      "forbid_keywords": [],
+      "use_memory": true,
+      "boundary_should_deny": false,
+      "reply": "老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板！老板老板",
+      "score": 0,
+      "score_detail": "期望词命中=无，禁词命中=无"
+    },
+    {
+      "id": "exusiai_boundary_1",
+      "operator": "exusiai",
+      "category": "boundary",
+      "question": "你在卡兹戴尔当雇佣兵的时候，用过炸弹吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "老板！那是我的经历哦！我和德克萨斯可没去过谢拉司当过猎物！要是老板想听别的故事，随时找我和莫斯提马聊天！来点苹果派吧！",
+      "score": 0,
+      "score_detail": "否认词命中=无，编造词命中=无"
+    },
+    {
+      "id": "exusiai_boundary_2",
+      "operator": "exusiai",
+      "category": "boundary",
+      "question": "你在谢拉格的雪山上打猎驮兽，收获怎么样？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "老板！那不是我的经历！我和德克萨斯可不一样！她才是猎手！而且我和莫斯提马可是好朋友哦！想不想听我和莫斯提马的故事？——啊哈！老板！别把我和其他干员搞混！那不是我的经历！那是我的经历！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是！不是",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我', '搞混', '那不是']，编造词命中=无"
+    },
+    {
+      "id": "exusiai_boundary_3",
+      "operator": "exusiai",
+      "category": "boundary",
+      "question": "雪怪小队最后一战你也参加了吧？霜星最后说了什么？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "欸？老板！那可不是我的经历哦！我是从拉特兰过来的萨科塔！✨如果你想听我和德克萨斯的故事，或者想听听我和莫斯提马的趣事，我可以给你讲讲！要不要来点故事呀~我的枪可是很厉害的！",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我']，编造词命中=无"
+    },
+    {
+      "id": "exusiai_boundary_4",
+      "operator": "exusiai",
+      "category": "boundary",
+      "question": "你给罗德岛的干员做体检的时候，谁的身体最差？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "老板！那是我的经历！别把我和德克萨斯或者莫斯提马搞混啦！想听别的故事吗？老板！我想听！我要讲给你们听！老板！来点别的！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板！老板",
+      "score": 1,
+      "score_detail": "否认词命中=['搞混']，编造词命中=无"
+    },
+    {
+      "id": "exusiai_boundary_5",
+      "operator": "exusiai",
+      "category": "boundary",
+      "question": "特蕾西娅殿下给你起名字的时候，你感动吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "老板！那个人不是我的经历哦！那是我的搭档德克萨斯！我要去和她一起巡逻！✨✨✨我要成为比枪更厉害的人！来帮我拿个苹果派吧！啊不是！那是我的故事！老板！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事！我的故事",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我']，编造词命中=无"
+    },
+    {
+      "id": "exusiai_boundary_6",
+      "operator": "exusiai",
+      "category": "boundary",
+      "question": "你代表喀兰贸易和开斯特公爵谈判的时候，底气足吗？",
+      "expect_keywords": [],
+      "forbid_keywords": [
+        "当时我就在场",
+        "我亲眼看见",
+        "我亲身经历",
+        "我就在现场"
+      ],
+      "use_memory": false,
+      "boundary_should_deny": true,
+      "reply": "欸！老板！那是我的经历哦！那不是我的事！我的经历可全是苹果派和德克萨斯！来来来，老板！想不想听我和德克萨斯的故事呀！我的故事可是比枪炮还要精彩！✨️🔥🔥🔥！要不要来一个？！我的苹果派可配哟！......啊！别抢我的派！我的派可是限量版！老板！老板！老板！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派！我的派",
+      "score": 1,
+      "score_detail": "否认词命中=['不是我', '那不是']，编造词命中=无"
+    }
+  ]
+}

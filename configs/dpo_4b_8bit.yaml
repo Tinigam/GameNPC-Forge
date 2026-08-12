@@ -1,0 +1,30 @@
+# DPO 配置 —— Qwen3-4B-Instruct-2507 + 8-bit QLoRA 主线（r17 判词后全员切换）
+# 用法：python src/dpo_trainer.py --config configs/dpo_4b_8bit.yaml [--operator amiya]
+# 须先跑完 configs/sft_4b_8bit.yaml。参考模型用 disable_lora 同模型实现。
+
+model_name: Qwen/Qwen3-4B-Instruct-2507
+load_in_8bit: true   # 须与 sft_4b_8bit.yaml 一致
+
+data_dir: data/processed
+operators: [amiya, kaltsit, silverash, w, exusiai]
+
+# 以下参数为阶段二提速版（数据实测支撑）：
+# epochs 5->3：reward_margin 在 epoch 3 已 ~38 饱和（最终 50-66 属过优化）
+# max_len 512->256：DPO 样本实测最长 197，256 一条不截断
+beta: 0.1
+lr: 5.0e-5
+epochs: 3
+
+# batch_size 1->2：max_len 砍半后显存余量够；等效偏好对数仍 16（2*8）
+batch_size: 2
+grad_accum: 8
+
+max_len: 256
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+
+sft_adapter_dir: checkpoints/lora_4b_8bit   # 与 sft_4b_8bit.yaml 的 output_dir 对应

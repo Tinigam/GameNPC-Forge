@@ -36,13 +36,13 @@ from torch.utils.data import DataLoader
 #   python src/sft_trainer.py ...   （sys.path 含 src/，用平级导入）
 #   python -m src.sft_trainer ...   （sys.path 含项目根，用包导入）
 try:
-    from src.lora import apply_lora, reset_lora_parameters, save_lora
+    from src.lora import apply_lora, reset_lora_parameters, save_lora, load_lora
     from src.model_utils import load_base_model, load_tokenizer, freeze_base_except_lora
-    from src.data import SFTDataset, sft_collate_fn
+    from src.data import SFTDataset, sft_collate_fn, LengthGroupedSampler
 except ImportError:
-    from lora import apply_lora, reset_lora_parameters, save_lora
+    from lora import apply_lora, reset_lora_parameters, save_lora, load_lora
     from model_utils import load_base_model, load_tokenizer, freeze_base_except_lora
-    from data import SFTDataset, sft_collate_fn
+    from data import SFTDataset, sft_collate_fn, LengthGroupedSampler
 
 # 项目根目录（本文件在 src/ 下，上一级即根），用于把配置里的相对路径
 # 解析成绝对路径，保证从任何工作目录运行都能找到数据。
@@ -68,6 +68,7 @@ def load_config(config_path) -> dict:
     # 默认值与 configs/sft.yaml 中的注释保持一致
     cfg.setdefault("model_name", "Qwen/Qwen3-1.7B")
     cfg.setdefault("load_in_4bit", False)  # QLoRA 开关：4B 模型配 configs/sft_4b.yaml 使用
+    cfg.setdefault("load_in_8bit", False)  # 8-bit 对照实验开关（configs/sft_4b_8bit.yaml）
     cfg.setdefault("data_dir", "data/processed")
     cfg.setdefault("operators", DEFAULT_OPERATORS)
     cfg.setdefault("lr", 1e-4)
@@ -128,12 +129,47 @@ def train_one_operator(model, tokenizer, operator: str, cfg: dict, device: str) 
 
     pad_id = tokenizer.pad_token_id
     collate = partial(sft_collate_fn, pad_id=pad_id)
-    train_loader = DataLoader(train_set, batch_size=cfg["batch_size"], shuffle=True, collate_fn=collate)
+    # 阶段二提速：按长度分组采样，batch 内长度接近、padding 浪费大减。
+    # 长度统计要把每条样本编码一次（~200 条，秒级），只在训练启动时做一次。
+    train_lengths = [len(train_set[i]["input_ids"]) for i in range(len(train_set))]
+    sampler = LengthGroupedSampler(train_lengths, cfg["batch_size"])
+    train_loader = DataLoader(train_set, batch_size=cfg["batch_size"],
+                              sampler=sampler, collate_fn=collate)
     val_loader = DataLoader(val_set, batch_size=cfg["batch_size"], shuffle=False, collate_fn=collate)
 
+    out_dir = resolve_path(cfg["output_dir"]) / operator
+    state_file = out_dir / "train_state.pt"
+
+    # 断点续训：每个 epoch 结束把 adapter + 优化器/调度器状态写进 state_file，
+    # 进程被杀后重跑同一命令即可从上一个 epoch 边界继续。
+    # sig 是关键超参签名——改了配置（lr/epochs/量化方式等）签名对不上，
+    # 旧存档自动作废从头训，防止误续。
+    sig = {k: cfg.get(k) for k in ("model_name", "lr", "epochs", "batch_size",
+                                   "grad_accum", "max_len", "load_in_4bit", "load_in_8bit")}
+    resume_state = None
+    if not cfg.get("_fresh") and state_file.exists():
+        try:
+            # 本地自产存档，weights_only=False 允许优化器状态里的 python 标量
+            st = torch.load(state_file, map_location="cpu", weights_only=False)
+            if st.get("sig") == sig:
+                resume_state = st
+        except Exception as e:
+            print(f"[SFT][{operator}] 警告：存档读取失败（{e}），将从头训练。")
+    if resume_state and resume_state.get("epoch", 0) >= cfg["epochs"]:
+        print(f"[SFT][{operator}] 已完成全部 {cfg['epochs']} 个 epoch，跳过。"
+              f"想从头重训请加 --fresh。")
+        return True
+
     # 每个干员训练前把 A/B 重置回初始状态（A kaiming / B 零），
-    # 相当于换上一个全新 adapter，基座权重始终冻结不动。
-    reset_lora_parameters(model)
+    # 相当于换上一个全新 adapter，基座权重始终冻结不动；
+    # 断点续训时改为灌入存档里的半截权重。
+    if resume_state:
+        load_lora(model, out_dir)
+        start_epoch = resume_state["epoch"]
+        print(f"[SFT][{operator}] 检测到存档，从 epoch {start_epoch + 1} 续训。")
+    else:
+        reset_lora_parameters(model)
+        start_epoch = 0
 
     # 只把可训练参数（即 lora_A / lora_B）交给优化器
     trainable_params = [p for p in model.parameters() if p.requires_grad]
@@ -142,17 +178,20 @@ def train_one_operator(model, tokenizer, operator: str, cfg: dict, device: str) 
     steps_per_epoch = math.ceil(len(train_loader) / cfg["grad_accum"])
     total_steps = steps_per_epoch * cfg["epochs"]
     scheduler = build_scheduler(optimizer, total_steps, cfg["warmup_ratio"])
+    if resume_state:
+        optimizer.load_state_dict(resume_state["optimizer"])
+        scheduler.load_state_dict(resume_state["scheduler"])
 
     print(f"\n{'=' * 60}\n[SFT] 开始训练干员：{operator}"
           f"（train {len(train_set)} 条 / val {len(val_set)} 条，"
           f"预计 {total_steps} 个优化步）\n{'=' * 60}")
 
     model.train()
-    global_step = 0
+    global_step = start_epoch * steps_per_epoch  # 仅用于打印进度的计数器
     accum_loss = 0.0     # 一个累积窗口内的 loss 合计（用于打印）
     accum_count = 0
 
-    for epoch in range(cfg["epochs"]):
+    for epoch in range(start_epoch, cfg["epochs"]):
         for step, batch in enumerate(train_loader, start=1):
             batch = {k: v.to(device) for k, v in batch.items()}
 
@@ -182,8 +221,14 @@ def train_one_operator(model, tokenizer, operator: str, cfg: dict, device: str) 
         val_loss = evaluate(model, val_loader, device)
         print(f"[SFT][{operator}] epoch {epoch + 1} 结束，val_loss={val_loss:.4f}")
 
-    # 保存该干员的 adapter
-    out_dir = resolve_path(cfg["output_dir"]) / operator
+        # 按 epoch 存档：adapter + 优化器/调度器状态，进程被杀也能从这里续训
+        save_lora(model, out_dir)
+        torch.save({"sig": sig, "epoch": epoch + 1,
+                    "optimizer": optimizer.state_dict(),
+                    "scheduler": scheduler.state_dict(),
+                    "val_loss": val_loss}, state_file)
+
+    # 保存该干员的 adapter（循环里每轮已存，最后再落一次确保完整）
     save_lora(model, out_dir)
     return True
 
@@ -193,9 +238,12 @@ def main():
     parser.add_argument("--config", default="configs/sft.yaml", help="配置文件路径")
     parser.add_argument("--operator", default=None,
                         help="只训练某一个干员（如 amiya）；不指定则训练配置里的全部干员")
+    parser.add_argument("--fresh", action="store_true",
+                        help="忽略断点存档，从头重训（默认自动续训）")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    cfg["_fresh"] = args.fresh
     operators = [args.operator] if args.operator else cfg["operators"]
     unknown = [op for op in operators if op not in DEFAULT_OPERATORS]
     if unknown:
@@ -206,7 +254,8 @@ def main():
     # 基座 + tokenizer 只加载一次；apply_lora 也只做一次，
     # 之后每个干员通过 reset_lora_parameters 复用同一套 LoRA 结构。
     tokenizer = load_tokenizer(cfg["model_name"])
-    model = load_base_model(cfg["model_name"], device, load_in_4bit=cfg["load_in_4bit"])
+    model = load_base_model(cfg["model_name"], device, load_in_4bit=cfg["load_in_4bit"],
+                            load_in_8bit=cfg["load_in_8bit"])
     lora_cfg = cfg["lora"]
     apply_lora(model,
                target_modules=tuple(lora_cfg["target_modules"]),

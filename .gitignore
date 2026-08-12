@@ -28,3 +28,12 @@ data/story_dialogues/
 
 # 记忆索引（可由 memory_store 重建）
 data/memory_indices/
+
+# 训练与评测日志（体积大、含路径信息）
+logs/
+
+# 剧情人格分析产物（含剧情原文引句，版权属于鹰角网络）
+data/personas/
+
+# 记忆卡片（剧情摘要衍生文本）
+data/memories/

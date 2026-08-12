@@ -1,0 +1,29 @@
+# SFT 配置 —— Qwen3-4B-Instruct-2507 + 8-bit QLoRA 主线（r17 判词后全员切换）
+# 用法：python src/sft_trainer.py --config configs/sft_4b_8bit.yaml [--operator amiya]
+
+model_name: Qwen/Qwen3-4B-Instruct-2507
+load_in_8bit: true   # int8 量化加载：~4.2GB 显存，8GB 卡可训
+
+data_dir: data/processed
+operators: [amiya, kaltsit, silverash, w, exusiai]
+
+# 以下参数为阶段二提速版（数据实测支撑，详见 docs/experiments 判词与讨论）：
+# epochs 10->6：val_loss 在 epoch 6 后基本不再下降（2.91->2.84 空转）
+# max_len 512->384：SFT 样本实测 P99=334、最长 356，384 一条不截断
+lr: 2.0e-4
+epochs: 6
+
+# batch_size 2->4：8-bit 基座仅 ~4.2GB，余量够；等效 batch 仍 16（4*4）
+batch_size: 4
+grad_accum: 4
+
+max_len: 384
+warmup_ratio: 0.03
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+
+output_dir: checkpoints/lora_4b_8bit   # 与 4-bit 产物分目录，互不覆盖

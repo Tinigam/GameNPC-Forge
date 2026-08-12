@@ -20,3 +20,6 @@ tqdm
 
 # 可选：4B QLoRA 支线（configs/sft_4b.yaml / dpo_4b.yaml）需要
 # bitsandbytes
+
+# 开发与测试
+pytest

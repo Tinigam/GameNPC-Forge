@@ -1,0 +1,40 @@
+# GameNPC-Forge CI
+#
+# 轻量门禁：只跑不依赖 torch/transformers 的检查（训练代码本地 GPU 验证，不进 CI）。
+# 依赖只装 requirements-lock.txt 的子集——torch/transformers 体积太大，CI 装不起也没必要。
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 与本地 .venv 一致：Python 3.13（requirements-lock.txt 即此版本锁出）
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 安装轻量依赖（requirements-lock.txt 子集）
+        run: pip install pytest pyyaml requests beautifulsoup4
+
+      # tests/test_proper_nouns.py 用正则从 src/inference.py 抽出函数 exec，
+      # 不 import torch，CI 可直接跑
+      - name: pytest
+        run: pytest tests/ -q
+
+      # 泄漏检查不依赖 torch；注意训练数据（data/processed/）在 .gitignore 中、
+      # CI 里不存在，此时脚本退化为"零训练文本全部 OK"，只起冒烟作用
+      - name: 盲测题泄漏检查
+        run: python tools/check_leakage.py
+
+      # schema 校验器读 data/ 下的实际数据文件，而 data/processed/、data/memories/、
+      # data/raw/operators/*.json 均被 .gitignore 排除（可由脚本重新生成，不入库），
+      # CI 里没有数据可校验——此步骤只在本地运行：
+      #   ./.venv/Scripts/python tools/validate_schema.py

@@ -1,7 +1,8 @@
 # GameNPC-Forge · 明日方舟干员 AI 对话系统
 
 基于 PyTorch LoRA + DPO 的《明日方舟》干员角色扮演对话系统。
-以 Qwen3-1.7B 为基座，为阿米娅、凯尔希、银灰、W、能天使五位干员
+以 Qwen3-4B-Instruct-2507 + 8-bit QLoRA 为当前主线（Qwen3-1.7B bf16 为历史基线，
+两者产物与配置完全隔离），为阿米娅、凯尔希、银灰、W、能天使五位干员
 各训练一个独立的 LoRA adapter，并通过终端 Demo 实现多角色切换对话与干员主动消息。
 
 不依赖 HuggingFace Trainer / TRL / peft，LoRA 注入、SFT 训练循环、
@@ -16,22 +17,25 @@ DPO loss、参考模型零显存技巧全部自行实现，transformers 仅用�
 - 知识进 prompt 动态段：剧情记忆卡片用 bge 向量检索，命中后当轮注入
   system prompt——检索注入而非训练，训练成本与知识更新解耦。
 
+> 模型卡（能力边界/训练数据/评测协议/风险说明）见 `MODEL_CARD.md`；
+> 阶段一实验结论与阶段二计划见下文「Experiments」。
+
 ## 目录结构
 
 ```
 GameNPC-Forge-Arknight/
 ├── configs/
-│   ├── sft.yaml               # SFT 超参（基座 Qwen3-1.7B，bf16）
-│   ├── dpo.yaml               # DPO 超参（与 sft.yaml 同基座）
-│   ├── sft_4b.yaml            # 支线：Qwen3-4B-Instruct-2507 + 4-bit QLoRA
-│   └── dpo_4b.yaml            # 支线：同上，产物输出 checkpoints/lora_4b/
+│   ├── sft_4b_8bit.yaml       # 主线：Qwen3-4B-Instruct-2507 + 8-bit QLoRA（SFT）
+│   ├── dpo_4b_8bit.yaml       # 主线：同上（DPO），产物 checkpoints/lora_4b_8bit/
+│   ├── sft.yaml / dpo.yaml    # 历史基线：Qwen3-1.7B bf16
+│   └── sft_4b.yaml / dpo_4b.yaml  # 废弃支线：4-bit nf4（r17 证实全局损伤）
 ├── src/
 │   ├── lora.py                # LoRA 层、注入、保存/加载、disable 上下文
-│   ├── model_utils.py         # 模型/tokenizer 加载（含 4-bit QLoRA 路径）与参数冻结
-│   ├── data.py                # SFT/DPO Dataset 与 collate_fn
-│   ├── sft_trainer.py         # SFT 训练循环
+│   ├── model_utils.py         # 模型/tokenizer 加载（8-bit/4-bit 量化路径）与参数冻结
+│   ├── data.py                # SFT/DPO Dataset、collate_fn、LengthGroupedSampler
+│   ├── sft_trainer.py         # SFT 训练循环（断点续训）
 │   ├── dpo_trainer.py         # DPO 训练循环（含 sequence_logprob）
-│   ├── inference.py           # NPCManager 多角色推理（adapter/人设/记忆集成）
+│   ├── inference.py           # NPCManager 多角色推理 + 专名纠错 _fix_proper_nouns
 │   ├── terminal_chat.py       # 终端交互 Demo
 │   ├── crawler/
 │   │   ├── prts_crawler.py        # PRTS Wiki 爬取
@@ -48,11 +52,20 @@ GameNPC-Forge-Arknight/
 │   └── eval/
 │       └── run_eval.py            # 自动评测：题库驱动 + 规则打分
 ├── tools/
+│   ├── questions_v1.py        # 盲测题集 v1（老 25 题，已冻结，禁止修改）
+│   ├── questions_v2.py        # 盲测题集 v2（新 25 题：多轮/记忆/出戏诱导/审题/边界）
+│   ├── make_blind_round.py    # AI 盲判逐轮出题（--q 题集 / --samples k 多数决）
+│   ├── scan_blind_round.py    # 盲判题正则初筛（含 k 采样条目）
+│   ├── make_ablation_round.py # 消融出题（SFT-only vs SFT+DPO 全配对）
+│   ├── check_leakage.py       # 训练/评测泄漏检查（50 题 n-gram 重叠）
+│   ├── validate_schema.py     # 数据 schema 校验（SFT/DPO/记忆/人设/盲测轮次）
+│   ├── experiment_manifest.py # 实验清单（配置+数据+commit 哈希溯源）
 │   ├── make_charts.py         # 实验图表生成
 │   ├── make_conversation.py   # 10 轮对话实录生成
-│   ├── blind_test.py          # 人工盲测（出题/收票/网站导出）
-│   ├── make_blind_round.py    # AI 盲判逐轮出题（--fresh-base 换基座重跑基座答案）
-│   └── scan_blind_round.py    # 盲判题正则初筛
+│   └── blind_test.py          # 人工盲测（出题/收票/网站导出）
+├── tests/
+│   └── test_proper_nouns.py   # 专名纠错回归测试（25 条用例）
+├── .github/workflows/ci.yml   # CI：pytest + 泄漏检查
 ├── data/
 │   ├── raw/operators/         # 爬取/解析产物（gitignored，版权不入库）
 │   ├── processed/             # sft/dpo 训练数据（jsonl，可由脚本重新生成，gitignored）
@@ -64,8 +77,13 @@ GameNPC-Forge-Arknight/
 │   ├── personas/              # 人格报告（draft: true，人工可编辑）
 │   ├── operator_aliases.json  # 异格/别名映射表
 │   └── build_dataset.py       # 训练数据构造
-├── docs/experiments/          # 实验记录：图表、各轮盲判判词、结果 json
-├── checkpoints/lora/{key}/    # 每干员一个 LoRA adapter（gitignored）
+├── docs/
+│   ├── eval_rubric.md         # 盲测判分标准 v2（所有判词的统一口径）
+│   ├── data_lineage.md        # 数据血缘（爬取→解析→训练→评测全链）
+│   ├── phase2_plan.md         # 阶段二方案
+│   └── experiments/           # 实验记录：图表、各轮盲判判词、manifest.jsonl
+├── checkpoints/               # lora_4b_8bit/（主线）+ lora/（历史，gitignored）
+├── MODEL_CARD.md              # 模型卡
 └── requirements.txt
 ```
 
@@ -125,16 +143,20 @@ python data/build_dataset.py --mode enhanced
 ### 训练
 
 ```bash
-# 9) SFT 训练（全部 5 个干员；可加 --operator amiya 只练一个）
-python src/sft_trainer.py --config configs/sft.yaml
+# 9) SFT 训练（主线 8-bit QLoRA，全部 5 个干员；可加 --operator amiya 只练一个）
+python src/sft_trainer.py --config configs/sft_4b_8bit.yaml
 
-# 10) DPO 训练（在 SFT adapter 基础上继续，保存覆盖同一路径）
-python src/dpo_trainer.py --config configs/dpo.yaml
+# 10) DPO 训练（在 SFT adapter 基础上继续，保存覆盖同一路径，
+#     覆盖前自动备份 adapter_sft_backup.pt 供消融对照）
+python src/dpo_trainer.py --config configs/dpo_4b_8bit.yaml
 ```
 
-4B QLoRA 支线（实验性）：换用 `configs/sft_4b.yaml` / `configs/dpo_4b.yaml`，
-基座为 Qwen3-4B-Instruct-2507，4-bit nf4 量化加载（约 2.7GB 显存），
-产物输出到 `checkpoints/lora_4b/` 与主线隔离。需要 `pip install bitsandbytes`。
+主线为 Qwen3-4B-Instruct-2507 + 8-bit QLoRA（int8 量化加载，训练/推理同精度，
+峰值显存约 6GB），产物输出 `checkpoints/lora_4b_8bit/`。需要 `pip install bitsandbytes`。
+历史基线（Qwen3-1.7B bf16）用 `configs/sft.yaml` / `configs/dpo.yaml`；
+4-bit nf4 支线（`configs/*_4b.yaml`）已废弃——r17 判词证实 4-bit 量化对
+低频 token 有全局精度损伤（专名错字主因），8-bit 训练 + int8 推理为定案。
+训练中断自动保存断点，重跑同命令即续训（断点签名含超参，改超参自动作废旧断点）。
 
 ### Demo
 
@@ -217,7 +239,8 @@ python -m src.eval.run_eval --operators all --output data/eval/results.json
 ## Experiments（实验记录）
 
 本节图表由真实运行产物生成，可用 `tools/` 下的脚本复现。原始结果与
-各轮盲判判词（`ai_blind_judge_r1.md` 至 `r12.md`）在 `docs/experiments/` 下。
+各轮盲判判词（`ai_blind_judge_r1.md` 至 `r18.md`，另有消融判词
+`ai_judge_ablation_sft_dpo.md`）在 `docs/experiments/` 下。
 
 ### 1. 训练曲线
 
@@ -252,7 +275,37 @@ SFT 单独训练反而拉低分数（回答变短，关键词召回下降），D
 两道边界题首次干净否认。4B QLoRA 支线环境已就绪（探测记录见
 `docs/experiments/qlora_4b_probe.md`），作为下一个基座候选。
 
-### 4. 10 轮对话实录（未编辑）
+### 4. 4B 8-bit 主线：盲判轨迹与消融（阶段一收官，2026-08）
+
+AI 盲判（判词锚 `docs/eval_rubric.md` 口径，逐轮存档 `docs/experiments/ai_blind_judge_r*.md`）：
+
+| 轮次 | 模型状态 | 微调:基座:平 | 干净题数 |
+|------|---------|-------------|---------|
+| r13 | 4B 4-bit 初版 | 10:15:0 | 8/25 |
+| r14 | +推理体检重采样 | 20:5:0 | 11/25 |
+| r15 | +专名纠错 v1 | 17:5:3 | 16/25 |
+| r16 | 4-bit 瓶颈确诊 | 17:4:4 | 11/25 |
+| r17 | 全员 int8 推理（4-bit 权重） | 23:2:0 | 19/25 |
+| r18 | **全员 8-bit 重训（阶段一收官）** | 16:8:1 | 14/25 |
+
+阶段一关键结论：
+
+- **4-bit nf4 是全局损伤源**（r17 证实：只换推理精度，4 个未重训干员同步明显提升），
+  定案 8-bit 训练 + int8 推理；
+- **边界题（错误前提陷阱）五轮全胜**：守护铳/公证所/企鹅物流谈判/W 做手术
+  全部干净否认，这是 DPO 边界偏好对 + 边界否认样本的直接收益；
+- **单采样 25 题盲判噪声 ±5 题**（r18 四次出题实证）：单轮结果不可用于
+  达标判定——阶段二评测协议因此升级为 50 题 + k=3 采样多数决（rubric v2，
+  见 `docs/eval_rubric.md`）；
+- r18 退步（19→14）归因未闭合：采样噪声与训练超参变化（epochs 10→6）
+  纠缠，留待阶段二 epochs 消融定性。
+
+SFT-only vs SFT+DPO 消融（25 题全配对，`docs/experiments/ai_judge_ablation_sft_dpo.md`）：
+**配对胜场 16:8:1（DPO 辨识度明显占优），干净题数 16 vs 17（硬伤率无差异）**——
+DPO 加的是"辨识度分"不是"干净分"，管线保留但重新定位为风格强化；
+硬伤从数据与 SFT 侧解。
+
+### 5. 10 轮对话实录（未编辑）
 
 ![对话实录](docs/experiments/conversation.png)
 
@@ -267,7 +320,7 @@ SFT 单独训练反而拉低分数（回答变短，关键词召回下降），D
 实录暴露的三类失败模式：低相关记忆注入污染开放闲聊、向量检索精度不足、
 小模型多轮一致性漂移。
 
-### 5. 盲测
+### 6. 盲测
 
 "像不像角色"最终要人来判。盲测设计：
 
@@ -277,9 +330,11 @@ SFT 单独训练反而拉低分数（回答变短，关键词召回下降），D
 - 收票渠道：本机终端（`tools/blind_test.py judge`）、Markdown 问卷导出、
   投票网站（Cloudflare Pages + KV，题目只含无意义 oid，映射表不出本机）；
 - 另有一条 AI 盲判线用于快速迭代（`tools/make_blind_round.py` 出题、
-  逐轮判词存档），共 12 轮，见 `docs/experiments/ai_blind_judge_r*.md`。
+  逐轮判词存档），共 18 轮 + 1 次消融，判分口径统一为
+  `docs/eval_rubric.md`（v2，2026-08-12 起），见
+  `docs/experiments/ai_blind_judge_r*.md` 与 `ai_judge_ablation_sft_dpo.md`。
 
-### 6. 复现方式
+### 7. 复现方式
 
 ```bash
 # 三阶段评测（每组约 25 分钟，GPU）
@@ -314,12 +369,26 @@ python tools/blind_test.py generate
 未训练的干员自动退回「基座模型 + system prompt」模式并给出警告；记忆索引或
 人格报告缺失时对应通道自动降级，Demo 不会因此崩溃。
 
+## 评测协议（阶段二，rubric v2）
+
+- **题集**：v1 老 25 题（`tools/questions_v1.py`，已冻结保证 r1-r18 可比）
+  + v2 新 25 题（`tools/questions_v2.py`：多轮上下文/记忆命中/出戏诱导/
+  长情境审题/边界陷阱，每干员各 1），主协议为 50 题；
+- **抗噪声**：每题微调侧 k=3 采样、多数决定干净/脏
+  （`make_blind_round.py --q all --samples 3`）；
+- **判分口径**：`docs/eval_rubric.md` v2——硬伤 11 类（含平庸、答非所问、
+  人物错置），边界题正确率单列正式指标；
+- **质量闸门**：`tools/check_leakage.py`（50 题与训练语料 n-gram 重叠，
+  当前最长 11 字、0 标记）、`tools/validate_schema.py`（数据结构契约）、
+  `tests/test_proper_nouns.py`（专名纠错 25 条回归用例），前两项已接入 CI。
+
 ## 硬件要求
 
-- 目标环境：RTX 4070 Laptop（8GB 显存）+ CUDA，bf16。
-- 实测：Qwen3-1.7B bf16 约 3.4GB，LoRA r=8 可训练参数 <0.1%，
-  SFT/DPO 训练全程峰值约 7.9GB（贴近上限，训练期间建议关闭游戏等占显存程序）；
-  无 GPU 时自动降级 CPU + float32（能跑但很慢）。
+- 目标环境：RTX 4070 Laptop（8GB 显存）+ CUDA。
+- 主线（8-bit QLoRA）：基座 int8 约 4.5GB，LoRA r=8 可训练参数 <0.1%，
+  SFT/DPO 训练峰值约 6GB（训练期间可正常用电脑，不建议并行大型游戏）；
+  历史基线（Qwen3-1.7B bf16）训练峰值约 7.9GB。
+- 无 GPU 时自动降级 CPU + float32（能跑但很慢）。
 - 若 OOM：把 `configs/*.yaml` 里的 `batch_size` 调小、`grad_accum` 同步调大，
   或减小 `max_len`。
 
@@ -339,7 +408,8 @@ python tools/blind_test.py generate
   参考前向用 `with torch.no_grad(), disable_lora(model)` 完成，不驻留第二份模型。
 - inference.py：`NPCManager` 按角色热切换 adapter；system prompt 由 PersonaManager
   组装（三模式，逐干员失败回退）；生成后正则体检（元叙述/AI 腔/英文泄漏），
-  命中则降温重采样，最多 3 次。
+  命中则降温重采样，最多 3 次；`_fix_proper_nouns` 专名纠错（滑窗编辑距离 +
+  已知变体表 + ASCII/CJK 噪字残段吞噬，替换即打印原文留证）。
 - memory_store.py / memory_injector.py：bge 向量编码 + numpy cosine 检索；
   命中卡片格式化为带防照抄指令的注入段，无命中返回空串零侵入。
 - personality_analyzer.py / persona_manager.py：剧情台词规则统计 -> 人格报告；
@@ -348,13 +418,19 @@ python tools/blind_test.py generate
 
 ## 已知限制与改进路线
 
-- 虚假前提识别（边界题）跨角色泛化仍弱：1.7B 上两道边界题首次干净否认，
-  但自动评测边界分项仍在低位，样本不足以下结论；
-- 活泼型角色的风格评分被指标低估（见「自动评测」的指标局限）；
-- 微调侧偶发人名/性别 lore 小错（如把红、赫德雷的性别搞错）；
+- **低频专名错写是权重级噪声**：4B 8-bit 仍会写错低频剧情专名
+  （Mon3st/恩雅思/编造人名），后处理 `_fix_proper_nouns`（编辑距离纠错 +
+  变体表 + 噪字吞噬，25 条回归测试）只能覆盖常见情形，根本解在训练数据
+  对低频专名的覆盖；
+- **能天使话题绑定过深**：SFT 数据中「德克萨斯/苹果派/老板」浓度过高，
+  出现过问莫斯提马答德克萨斯的人物错置（r18 #24），阶段二数据专项治理；
+- **DPO 不压硬伤**：消融证实 DPO 提升辨识度但不降低硬伤率（16 vs 17），
+  自相矛盾类错误仍需数据侧解决；
+- **评测噪声**：单采样 25 题盲判噪声 ±5 题（r18 实证），k=3 多数决与
+  50 题集是阶段二对策；
 - 记忆检索是单句向量匹配，对需要多跳推理的问题无能为力；
-- 改进路线：4B QLoRA 全链（配置已就绪）、训练数据扩容（剧情对话增强）、
-  更强基座 API 蒸馏数据。
+- 改进路线：阶段二方案见 `docs/phase2_plan.md`（评测协议升级 → epochs
+  消融归因 → 数据专项治理 → 主训练）。
 
 ## 数据来源声明
 

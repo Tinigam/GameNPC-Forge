@@ -40,8 +40,11 @@ def scan(round_no: int):
     n_flag = 0
     for r in rounds:
         flags = []
-        for side in ("A", "B"):
-            text = r[side]
+        # k 采样轮次（tuned_samples）逐条扫描：S1 即 A/B 里那一条（已扫），
+        # S2/S3 是多数决用的补充采样，全部属于微调侧
+        sides = [("A", r["A"]), ("B", r["B"])]
+        sides += [(f"S{k}", t) for k, t in enumerate(r.get("tuned_samples", []), 1) if k > 1]
+        for side, text in sides:
             hits = []
             if META_PAT.search(text):
                 hits.append(f"meta:{META_PAT.search(text).group(0)}")

@@ -181,6 +181,39 @@ def sft_collate_fn(batch: list, pad_id: int) -> dict:
     }
 
 
+class LengthGroupedSampler(torch.utils.data.Sampler):
+    """按长度分组采样（阶段二提速）：先按 token 长度排序样本，
+    切成 batch_size 大小的桶，再随机打乱桶的顺序。
+
+    同一个 batch 内样本长度接近，动态 padding 的浪费大幅减少
+    （实测 SFT 样本均值 169 / 最长 356 token，随机 batch 的 padding
+    浪费约一半）。每个 epoch 调用 __iter__ 时重新打乱桶序，
+    保证 epoch 间 batch 组合不同；不保证与固定 seed 逐比特一致。
+    """
+
+    def __init__(self, lengths: list, batch_size: int, seed: int = None):
+        self.lengths = lengths
+        self.batch_size = batch_size
+        self.seed = seed
+
+    def __len__(self) -> int:
+        return len(self.lengths)
+
+    def __iter__(self):
+        import random
+        rng = random.Random(self.seed)  # seed=None：每次重新洗牌（默认行为）
+        order = sorted(range(len(self.lengths)), key=lambda i: self.lengths[i])
+        batches = [order[i:i + self.batch_size]
+                   for i in range(0, len(order), self.batch_size)]
+        # 只有最后一个桶可能不满 batch_size：先摘出来，洗完插回末尾。
+        # 否则 DataLoader 按固定 batch_size 顺序消费时，短桶后面的桶会错位混组。
+        tail = batches.pop() if len(batches[-1]) < self.batch_size else None
+        rng.shuffle(batches)
+        if tail:
+            batches.append(tail)
+        return iter([i for batch in batches for i in batch])
+
+
 def dpo_collate_fn(batch: list, pad_id: int) -> dict:
     """把一个 DPO batch 整理成 2N 条序列：前 N 条是 chosen，后 N 条是 rejected。
 

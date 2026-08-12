@@ -17,7 +17,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 
 def load_base_model(model_name: str = "Qwen/Qwen3-1.7B", device: str = None,
-                    load_in_4bit: bool = False):
+                    load_in_4bit: bool = False, load_in_8bit: bool = False):
     """加载基座因果语言模型。
 
     参数：
@@ -26,6 +26,10 @@ def load_base_model(model_name: str = "Qwen/Qwen3-1.7B", device: str = None,
         load_in_4bit: True 时用 bitsandbytes nf4 量化加载（QLoRA 方案），
                     4B 模型显存从 ~8GB 降到 ~2.5GB，8GB 卡可训；
                     需要已安装 bitsandbytes（Windows 下 0.50+ 已可用）。
+        load_in_8bit: True 时用 bitsandbytes int8 量化加载，
+                    4B 模型约 4.2GB 显存；r16 判词后的对照实验专用——
+                    验证 nf4 4-bit 是否为低频专名乱码/能天使爆炸的根因。
+                    与 load_in_4bit 互斥，同时给 True 时优先 4bit。
 
     精度策略：
         CUDA 可用 -> bfloat16（1.7B 模型约 3.4GB 显存，4070 Laptop 8GB 够用）；
@@ -36,9 +40,9 @@ def load_base_model(model_name: str = "Qwen/Qwen3-1.7B", device: str = None,
     if device is None:
         device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    if load_in_4bit and device != "cuda":
-        print("[模型] 警告：4-bit 量化仅在 CUDA 下可用，已忽略 load_in_4bit。")
-        load_in_4bit = False
+    if (load_in_4bit or load_in_8bit) and device != "cuda":
+        print("[模型] 警告：量化加载仅在 CUDA 下可用，已忽略 load_in_4bit/8bit。")
+        load_in_4bit = load_in_8bit = False
 
     if device == "cuda":
         torch_dtype = torch.bfloat16
@@ -48,9 +52,10 @@ def load_base_model(model_name: str = "Qwen/Qwen3-1.7B", device: str = None,
               f"训练和推理会非常慢，建议在带 NVIDIA 显卡的机器上运行。")
 
     print(f"[模型] 正在加载基座模型 {model_name}（device={device}, dtype={torch_dtype}, "
-          f"4bit={load_in_4bit}）...")
+          f"4bit={load_in_4bit}, 8bit={load_in_8bit}）...")
     try:
         kwargs = {"dtype": torch_dtype}  # transformers v5 已将 torch_dtype 更名为 dtype
+        kwargs["attn_implementation"] = "sdpa"  # 显式钉死 SDPA，防止静默回退 eager（eager 慢 10-15%）
         if load_in_4bit:
             from transformers import BitsAndBytesConfig
             kwargs["quantization_config"] = BitsAndBytesConfig(
@@ -58,6 +63,13 @@ def load_base_model(model_name: str = "Qwen/Qwen3-1.7B", device: str = None,
                 bnb_4bit_quant_type="nf4",               # QLoRA 论文推荐的正态分布量化
                 bnb_4bit_compute_dtype=torch.bfloat16,   # 前向计算精度
                 bnb_4bit_use_double_quant=True,          # 量化常数再量化，再省一点显存
+            )
+            kwargs["device_map"] = device
+        elif load_in_8bit:
+            from transformers import BitsAndBytesConfig
+            kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_8bit=True,
+                llm_int8_enable_fp32_cpu_offload=False,
             )
             kwargs["device_map"] = device
         model = AutoModelForCausalLM.from_pretrained(model_name, **kwargs)
@@ -74,7 +86,7 @@ def load_base_model(model_name: str = "Qwen/Qwen3-1.7B", device: str = None,
             f"若是首次运行，请确认网络可访问 HuggingFace（或已提前下载到本地缓存）。"
         ) from e
 
-    if not load_in_4bit:
+    if not (load_in_4bit or load_in_8bit):
         # 量化模型已通过 device_map 上卡，再 .to() 会触发权重复制甚至报错
         model.to(device)
     return model

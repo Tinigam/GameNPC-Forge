@@ -37,3 +37,7 @@ data/personas/
 
 # 记忆卡片（剧情摘要衍生文本）
 data/memories/
+
+# Generated training snapshots and temporary backups
+/data/processed_r18/
+/tmp/w3_backup/

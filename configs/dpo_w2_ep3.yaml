@@ -1,0 +1,29 @@
+# DPO 配置 —— W2 epochs 提速验证消融（阶段二）
+# 须先跑完 configs/sft_w2_ep6.yaml。sft_adapter_dir 指向隔离目录，
+# DPO 在该目录的 SFT adapter 上原地续训，不触碰主线 checkpoints/lora_4b_8bit。
+# 用法：python src/dpo_trainer.py --config configs/dpo_w2_ep3.yaml [--operator amiya]
+
+model_name: Qwen/Qwen3-4B-Instruct-2507
+load_in_8bit: true
+
+# 消融保护：03:08 processed/ 已重建为 W3/W3b 新数据（供 W4），
+# 本消融须与 r18 同数据，故指向 git 4c67941 版 build_dataset 确定性复刻的旧数据。
+data_dir: data/processed_r18
+operators: [amiya, exusiai]
+
+beta: 0.1
+lr: 5.0e-5
+epochs: 3
+
+batch_size: 2
+grad_accum: 8
+
+max_len: 256
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+
+sft_adapter_dir: checkpoints/lora_w2_ep6

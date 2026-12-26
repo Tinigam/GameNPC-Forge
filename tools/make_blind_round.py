@@ -47,7 +47,8 @@ def harvest_base_answers(qset: str) -> dict:
             file_qset = r.get("qset", "v1")
             pos = None
             if qset == "all":
-                if file_qset == "v1":
+                if file_qset in ("v1", "all"):
+                    # all 存档（r19 起）题号与 all 题集位置一致，直接可用
                     pos = r["round"]
                 elif file_qset == "v2":
                     pos = r["round"] + len(BLIND_QUESTIONS_V1)
@@ -62,15 +63,19 @@ def harvest_base_answers(qset: str) -> dict:
 def main(round_no: int, fresh_base: bool = False,
          model_name: str = "Qwen/Qwen3-1.7B", load_in_4bit: bool = False,
          load_in_8bit: bool = False, ckpt_dir: str = "checkpoints/lora",
-         qset: str = "v1", samples: int = 1):
+         qset: str = "v1", samples: int = 1, ops: set | None = None):
     questions = QSETS[qset]
+    # --ops 消融过滤：只生成指定干员的题，但保留原题号（与历史轮次按题号配对）
+    indexed = [(i, q) for i, q in enumerate(questions, 1)
+               if ops is None or q["operator"] in ops]
     out = EXP / f"blind_rounds_r{round_no}.json"
     if out.exists():
         print(f"{out} 已存在，为避免覆盖历史存档请先手动删除。"); return 1
 
     # fresh_base=True（换基座后的第一轮）：历史基座答案是旧模型的，全部作废重跑
     base_answers = {} if fresh_base else harvest_base_answers(qset)
-    print(f"[r{round_no}] 题集={qset}（{len(questions)} 题）采样={samples}，"
+    print(f"[r{round_no}] 题集={qset}（{len(indexed)}/{len(questions)} 题"
+          + (f"，仅 {sorted(ops)}" if ops else "") + f"）采样={samples}，"
           f"已复用 {len(base_answers)} 道历史基座答案"
           + ("（--fresh-base：换基座，全部重新生成）" if fresh_base else ""))
 
@@ -85,27 +90,27 @@ def main(round_no: int, fresh_base: bool = False,
     mgr = NPCManager(model_name=model_name, ckpt_dir=ckpt_dir, load_in_4bit=load_in_4bit,
                      load_in_8bit=load_in_8bit)
     tuned_samples = {}
-    for i, q in enumerate(questions, 1):
+    for n, (i, q) in enumerate(indexed, 1):
         tuned_samples[i] = [ask(mgr, q) for _ in range(samples)]
-        print(f"[微调 {i}/{len(questions)}] {q['operator']} ×{samples} 完成")
+        print(f"[微调 {n}/{len(indexed)}] 题{i} {q['operator']} ×{samples} 完成")
     del mgr
     torch.cuda.empty_cache()  # 8GB 显存放不下两个模型，串行加载
 
     # 第二遍：历史上没答过的题（新增题）补生成基座答案（基座只答 1 条，
     # 干净/脏判定只针对微调侧，基座答案的采样噪声不影响指标）
-    new_idx = [i for i in range(1, len(questions) + 1) if i not in base_answers]
+    new_idx = [i for i, q in indexed if i not in base_answers]
     if new_idx:
         base = NPCManager(model_name=model_name, load_in_4bit=load_in_4bit,
                           load_in_8bit=load_in_8bit,
                           ckpt_dir=str(EXP.parent / "tmp_empty_ckpt"))
         for i in new_idx:
             base_answers[i] = ask(base, questions[i - 1])
-            print(f"[基座补答 {i}/{len(questions)}] {questions[i - 1]['operator']} 完成")
+            print(f"[基座补答 {i}/{len(indexed)}] 题{i} {questions[i - 1]['operator']} 完成")
         del base
         torch.cuda.empty_cache()
 
     rounds = []
-    for i, q in enumerate(questions, 1):
+    for i, q in indexed:
         swap = random.random() < 0.5
         entry = {
             "round": i, "qset": qset, "operator": q["operator"],
@@ -134,7 +139,17 @@ if __name__ == "__main__":
     #   --fresh-base：换基座模型后的第一轮使用，历史基座答案全部作废、用新基座重跑
     #   --4b：评测 4B QLoRA 支线（Qwen3-4B-Instruct-2507 + 4bit + checkpoints/lora_4b）
     #   --4b8bit：8-bit 对照实验（基座 int8 加载 + checkpoints/lora_4b_8bit 混合目录）
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    # --q/--samples/--ckpt 带值，解析位置参数时须连值一起跳过
+    args, skip_next = [], False
+    for a in sys.argv[1:]:
+        if skip_next:
+            skip_next = False
+            continue
+        if a in ("--q", "--samples", "--ckpt", "--ops"):
+            skip_next = True
+            continue
+        if not a.startswith("--"):
+            args.append(a)
     fresh = "--fresh-base" in sys.argv
     use_4b = "--4b" in sys.argv
     use_4b8bit = "--4b8bit" in sys.argv
@@ -151,10 +166,17 @@ if __name__ == "__main__":
     if len(args) != 1 or not args[0].isdigit():
         print(__doc__); sys.exit(1)
     kw = {}
-    if use_4b:
+    if "--ckpt" in sys.argv:
+        # 自定义 LoRA 目录（消融实验用），基座固定 4B int8
+        kw = dict(model_name="Qwen/Qwen3-4B-Instruct-2507", load_in_8bit=True,
+                  ckpt_dir=sys.argv[sys.argv.index("--ckpt") + 1])
+    elif use_4b:
         kw = dict(model_name="Qwen/Qwen3-4B-Instruct-2507", load_in_4bit=True,
                   ckpt_dir="checkpoints/lora_4b")
     elif use_4b8bit:
         kw = dict(model_name="Qwen/Qwen3-4B-Instruct-2507", load_in_8bit=True,
                   ckpt_dir="checkpoints/lora_4b_8bit")
+    if "--ops" in sys.argv:
+        # 消融过滤：只为指定干员出题（干员名以题集中的中文名为准，逗号分隔）
+        kw["ops"] = set(sys.argv[sys.argv.index("--ops") + 1].split(","))
     sys.exit(main(int(args[0]), fresh_base=fresh, qset=qset, samples=samples, **kw))

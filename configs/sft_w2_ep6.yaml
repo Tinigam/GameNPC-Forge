@@ -1,0 +1,28 @@
+# SFT 配置 —— W2 epochs 提速验证消融（阶段二）
+# 与 r18 主线唯一差异：output_dir 隔离 + 只训阿米娅/能天使（最稳与最差代表）。
+# 数据与 r18 相同（旧数据），保证唯一的比较变量是提速六件套超参
+# （epochs 10->6、max_len 512->384、batch 2->4 等效 batch 不变）。
+# 用法：python src/sft_trainer.py --config configs/sft_w2_ep6.yaml [--operator amiya]
+
+model_name: Qwen/Qwen3-4B-Instruct-2507
+load_in_8bit: true
+
+data_dir: data/processed
+operators: [amiya, exusiai]
+
+lr: 2.0e-4
+epochs: 6
+
+batch_size: 4
+grad_accum: 4
+
+max_len: 384
+warmup_ratio: 0.03
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules: [q_proj, v_proj]
+
+output_dir: checkpoints/lora_w2_ep6
